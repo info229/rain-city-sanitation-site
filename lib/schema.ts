@@ -24,7 +24,7 @@ export const localBusinessSchema = {
   },
   areaServed: areas,
   priceRange: "$$",
-  sameAs: [company.instagramHref],
+  sameAs: [company.instagramHref, "https://www.facebook.com/profile.php?id=61566151973819"],
 };
 
 type ServiceSchemaInput = {
