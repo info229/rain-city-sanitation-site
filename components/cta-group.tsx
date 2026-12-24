@@ -12,6 +12,8 @@ export type CtaGroupProps = {
   estimateLabel?: string;
   callLabel?: string;
   textLabel?: string;
+  /** Short analytics label for the call/text links (data-track). */
+  track?: string;
 };
 
 export function CtaGroup({
@@ -21,6 +23,7 @@ export function CtaGroup({
   estimateLabel,
   callLabel = `Call ${company.phoneDisplay}`,
   textLabel = "Text a photo",
+  track = "page-cta",
 }: CtaGroupProps) {
   const estimate = showEstimate ? (
     <Link key="estimate" className={textFirst ? "cta-secondary" : "cta-primary"} href="/instant-quote">
@@ -39,7 +42,7 @@ export function CtaGroup({
   );
 
   return (
-    <div className={`flex flex-wrap gap-3 ${centered ? "justify-center" : ""}`}>
+    <div className={`flex flex-wrap gap-3 ${centered ? "justify-center" : ""}`} data-track={track}>
       {textFirst ? [text, call, estimate] : [estimate, call, text]}
     </div>
   );

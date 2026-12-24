@@ -134,6 +134,13 @@ export function InstantEstimator() {
     ? `Hi Rain City, I used the instant quote: ${summary}. Estimate ${rangeText}. Here's a photo:`
     : "Hi Rain City, here's a photo of what I need removed:";
   const smsHref = `${company.textHref}?&body=${encodeURIComponent(smsBody)}`;
+  // Analytics (components/lead-tracking.tsx): numbers only, never the message body.
+  const quoteTrack = {
+    "data-quote-text": "",
+    ...(hasItems
+      ? { "data-estimate-low": String(estimate.totalMin), "data-estimate-high": String(estimate.totalMax) }
+      : {}),
+  };
 
   const noteText = hasItems
     ? `Includes the ${formatCurrency(SERVICE_FEE)} service fee and estimated tax. We confirm the final price from your photo.`
@@ -276,8 +283,8 @@ export function InstantEstimator() {
             {breakdownList}
           </details>
         ) : null}
-        <div className="ctas">
-          <a className="btn btn-sky" href={smsHref}>
+        <div className="ctas" data-track="quote-card">
+          <a className="btn btn-sky" href={smsHref} {...quoteTrack}>
             <CameraIcon />
             Text a photo to lock it in
           </a>
@@ -290,7 +297,7 @@ export function InstantEstimator() {
 
       {/* Under 1024px: one compact sticky bar instead of the full card. Tapping the range opens the details sheet. */}
       {sheetOpen ? (
-        <div className="q-sheet" id="q-sheet" role="dialog" aria-label="Estimate details">
+        <div className="q-sheet" id="q-sheet" role="dialog" aria-label="Estimate details" data-track="quote-bar">
           <div className="flex items-start justify-between gap-4">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Your estimated range</p>
             <button type="button" className="q-sheet-close" onClick={() => setSheetOpen(false)}>
@@ -306,7 +313,7 @@ export function InstantEstimator() {
           </a>
         </div>
       ) : null}
-      <div className="q-bar" role="region" aria-label="Your estimate">
+      <div className="q-bar" role="region" aria-label="Your estimate" data-track="quote-bar">
         <button
           type="button"
           className="q-bar-range"
@@ -317,7 +324,7 @@ export function InstantEstimator() {
           <small>{sheetOpen ? "Hide details" : hasItems ? "Your range · details" : "Your range"}</small>
           <b aria-live="polite">{rangeText ?? "Tap a pile or items"}</b>
         </button>
-        <a className="btn btn-sky" href={smsHref}>
+        <a className="btn btn-sky" href={smsHref} {...quoteTrack}>
           <CameraIcon />
           Text to lock it in
         </a>

@@ -74,7 +74,7 @@ export default function HomePage() {
               Serving King County and south Snohomish County, every day 8 AM to 9 PM. Junk pickups start at{" "}
               <strong>$60</strong>.
             </p>
-            <div className="ctas">
+            <div className="ctas" data-track="hero">
               <a className="btn btn-sky btn-lg" href={company.textHref}>
                 <CameraIcon />
                 Text a photo
@@ -340,7 +340,7 @@ export default function HomePage() {
             />
             <h2>Got junk? Text a photo.</h2>
             <p>Pickups start at $60.</p>
-            <div className="ctas">
+            <div className="ctas" data-track="cta-band">
               <a className="btn btn-sky btn-lg" href={company.textHref}>
                 <CameraIcon />
                 Text a photo

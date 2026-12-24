@@ -3,7 +3,7 @@ import { company } from "@/lib/data";
 
 export function MobileCtaBar() {
   return (
-    <div className="mbar" role="region" aria-label="Quick contact">
+    <div className="mbar" role="region" aria-label="Quick contact" data-track="mbar">
       <a className="btn btn-ghost" href={company.phoneHref}>
         <PhoneIcon />
         Call

@@ -23,6 +23,7 @@ export default function PrivacyPolicyPage() {
       <section className="section-space">
         <div className="container-shell">
           <article className="surface-card space-y-8 p-7 sm:p-10">
+            <p className="text-sm text-muted">Last updated: December 23, 2026</p>
             <section>
               <h2 className="text-2xl font-extrabold text-ink">Information we collect</h2>
               <p className="mt-4 text-sm leading-8 text-muted">
@@ -55,11 +56,26 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section>
-              <h2 className="text-2xl font-extrabold text-ink">Cookies and analytics</h2>
+              <h2 className="text-2xl font-extrabold text-ink">Google Analytics and cookies</h2>
               <p className="mt-4 text-sm leading-8 text-muted">
-                This website may use cookies, logs, and similar technologies to understand traffic,
-                improve performance, and help secure the site. If analytics or additional tracking
-                tools are added later, this policy may be updated to reflect those tools.
+                This website uses Google Analytics to count visits and to see which contact buttons
+                get tapped (call, text or email). Google Analytics uses cookies to do this. When you
+                tap one of those buttons, we only record which button it was, where it is on the
+                page, and the page you were on. On the instant quote page, we also record the
+                estimated price range shown. We do not send your name, phone number, email address
+                or the contents of your messages to Google.
+              </p>
+              <p className="mt-4 text-sm leading-8 text-muted">
+                You can read how Google handles this data in{" "}
+                <a className="prose-link" href="https://policies.google.com/privacy">
+                  Google&apos;s privacy policy
+                </a>
+                . To stop Google Analytics from collecting your visits on any website, you can install
+                the{" "}
+                <a className="prose-link" href="https://tools.google.com/dlpage/gaoptout">
+                  Google Analytics opt-out browser add-on
+                </a>
+                . The site also keeps basic server logs to help keep it secure.
               </p>
             </section>
 

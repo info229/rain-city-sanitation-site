@@ -5,7 +5,7 @@ import { company } from "@/lib/data";
 
 export function SiteHeader() {
   return (
-    <header className="hdr">
+    <header className="hdr" data-track="header">
       <div className="wrap">
         <Logo />
         <SiteNav>

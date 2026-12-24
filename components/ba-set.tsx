@@ -31,7 +31,7 @@ export function BaSet({ pairs, comingSoon = [] }: BaSetProps) {
             <span className="eyebrow">Coming soon</span>
             <p>{label} photos coming soon.</p>
             {cta ? (
-              <a className="ba-soon-link" href={company.textHref}>
+              <a className="ba-soon-link" data-track="before-after" href={company.textHref}>
                 {cta}
               </a>
             ) : null}

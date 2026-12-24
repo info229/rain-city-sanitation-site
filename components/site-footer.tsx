@@ -19,7 +19,7 @@ export function SiteFooter() {
               County and south Snohomish County. Pickups start at ${company.startingPrice}. Licensed and insured, WA
               L&amp;I license {company.licenseNumber}.
             </p>
-            <div className="ftr-ctas">
+            <div className="ftr-ctas" data-track="footer">
               <a className="btn btn-sky btn-sm" href={company.textHref}>
                 <CameraIcon />
                 Text a photo
@@ -29,7 +29,7 @@ export function SiteFooter() {
                 Call {company.phoneDisplay}
               </a>
             </div>
-            <p className="ftr-contact">
+            <p className="ftr-contact" data-track="footer">
               <a href={company.phoneHref}>{company.phoneDisplay}</a>
               <br />
               <a href={`mailto:${company.email}`}>{company.email}</a>

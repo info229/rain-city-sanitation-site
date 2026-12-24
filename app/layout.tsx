@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import "./night.css";
 import { MobileCtaBar } from "@/components/mobile-cta-bar";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { JsonLd } from "@/components/json-ld";
+import { LeadTracking } from "@/components/lead-tracking";
+import { analyticsEnabled, GA_MEASUREMENT_ID } from "@/lib/analytics";
 import { company } from "@/lib/data";
 import { localBusinessSchema } from "@/lib/schema";
 import { defaultOgImage, siteUrl } from "@/lib/seo";
@@ -59,6 +62,21 @@ export default function RootLayout({
         <SiteFooter />
         <MobileCtaBar />
         <JsonLd data={localBusinessSchema} />
+        <LeadTracking />
+        {analyticsEnabled ? (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+              strategy="afterInteractive"
+            />
+            <Script id="ga4-init" strategy="afterInteractive">
+              {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GA_MEASUREMENT_ID}');`}
+            </Script>
+          </>
+        ) : null}
       </body>
     </html>
   );

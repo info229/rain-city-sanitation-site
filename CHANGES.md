@@ -122,3 +122,10 @@ Based on the live site commit `f3c67f0` (main) and the drafts in `RCS-SEO-Drafts
 2. Resolved: payment FAQ now reads "We take all major forms of payment and can send a digital receipt or invoice. Businesses can be invoiced." No brands listed.
 3. Resolved: the shingle-cleaning step includes a moss treatment. Roof copy, step cards (page and scroll scene: "Clean & treat shingles"), FAQ, meta description and Service schema now say we inspect, remove moss by hand, clean and treat the shingles, then clear the gutters. No product name or longevity claim.
 4. Resolved: the owner set construction debris at $375 per ton. Updated in `lib/data.ts` (price list), `lib/estimator.ts` (the per-ton constant only) and the contractor page copy in `lib/content.ts`.
+## Analytics (branch `tracking/ga4`, owner approved)
+
+- GA4 (`G-JRXBPWWZHJ`, set in `lib/analytics.ts`) loads through `next/script` (afterInteractive) in `app/layout.tsx`, in production builds only. It's the standard gtag snippet, so Search Console can verify ownership through it.
+- `components/lead-tracking.tsx` (mounted once in the layout) listens for clicks and sends `click_call` (tel:), `click_text` (sms:) and `click_email` (mailto:) with `link_location` and `page_path` only. The instant quote text buttons also send `quote_text` with `estimate_low` and `estimate_high` (numbers). No phone numbers, message bodies or personal info are sent. If gtag isn't loaded, it does nothing.
+- `link_location` values come from `data-track`: header, hero, mbar, footer, scene-cta, quote-bar, plus quote-card (desktop estimate card), cta-band (home bottom band), page-cta (in-page CTA groups) and before-after (home placeholder tile). Anything else is sent as `other`.
+- Privacy policy: new "Google Analytics and cookies" section with links to Google's privacy policy and the opt-out add-on. Last updated December 23, 2026.
+- No cookie banner, Meta Pixel or chat widget.

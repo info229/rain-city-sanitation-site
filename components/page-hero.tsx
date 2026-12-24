@@ -21,7 +21,7 @@ export function PageHero({ eyebrow, title, copy, titleAs = "h1", showCtas = true
         <p className="mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg">{copy}</p>
         {showCtas ? (
           <div className="mt-8">
-            <CtaGroup {...ctaProps} />
+            <CtaGroup track="hero" {...ctaProps} />
           </div>
         ) : null}
         {children}
