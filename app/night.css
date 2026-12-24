@@ -615,8 +615,12 @@ h1.eyebrow,.intro-card h1.eyebrow{font-size:12px;font-weight:600;letter-spacing:
   .hero-copy{grid-area:copy;align-self:end}
   .hero-steps{grid-area:steps;align-self:start;justify-content:flex-start;margin:0}
   .phone-stage{grid-area:phone;align-self:center}
-  .phone{max-height:calc(100svh - 64px - 32px)}
-  .msg.photo img{height:clamp(64px,calc(100svh - 530px),124px)}
+  .msg.photo img{height:clamp(84px,calc(100svh - 560px),124px)}
+}
+/* Short laptop screens: trim the mock conversation instead of clipping it */
+@media (min-width:980px) and (max-height:720px){
+  .quote-card .qc-sub{display:none}
+  .thread{gap:6px}
 }
 
 /* /junk-removal: embedded instant estimate */
