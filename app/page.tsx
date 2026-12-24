@@ -241,7 +241,7 @@ export default function HomePage() {
           <div className="mt-8">
             <BaSet
               pairs={[baPairs.patio, baPairs.sideyard, baPairs.garage]}
-              comingSoon={["Pressure washing before/after"]}
+              comingSoon={[{ label: "Pressure washing before/after", cta: "Text a photo of your driveway" }]}
             />
           </div>
         </div>

@@ -1,10 +1,11 @@
 import { BaSlider } from "@/components/ba-slider";
+import { company } from "@/lib/data";
 import type { BaPair } from "@/lib/work";
 
 type BaSetProps = {
   pairs: BaPair[];
   /** Optional clearly marked placeholder tiles, e.g. "Pressure washing before/after". */
-  comingSoon?: string[];
+  comingSoon?: { label: string; cta?: string }[];
 };
 
 /** Grid of drag-to-compare before/after photos with short generic captions. */
@@ -24,11 +25,16 @@ export function BaSet({ pairs, comingSoon = [] }: BaSetProps) {
           <figcaption className="ba-cap">{pair.caption}</figcaption>
         </figure>
       ))}
-      {comingSoon.map((label) => (
+      {comingSoon.map(({ label, cta }) => (
         <div key={label} className="ba-item">
           <div className="ba-soon">
             <span className="eyebrow">Coming soon</span>
-            <p>{label}</p>
+            <p>{label} photos coming soon.</p>
+            {cta ? (
+              <a className="ba-soon-link" href={company.textHref}>
+                {cta}
+              </a>
+            ) : null}
           </div>
         </div>
       ))}
