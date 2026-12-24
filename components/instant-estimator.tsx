@@ -1,15 +1,45 @@
 "use client";
 
-import type { FormEvent } from "react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { CameraIcon, PhoneIcon } from "@/components/icons";
 import { company } from "@/lib/data";
 import {
   calculateEstimate,
   estimateItems,
   formatCurrency,
+  SERVICE_FEE,
   type EstimateItemId,
   type EstimateSelections,
 } from "@/lib/estimator";
+
+// Prices and price logic live in lib/estimator.ts and are unchanged.
+// This component only decides how people pick things.
+
+type PileId = "small-misc" | "medium-misc" | "large-misc";
+
+const piles: { id: PileId | "none"; label: string; note: string; boxes: number }[] = [
+  { id: "none", label: "No loose pile", note: "Just specific items", boxes: 0 },
+  { id: "small-misc", label: "Small pile", note: "Bags, boxes, a few loose things", boxes: 1 },
+  { id: "medium-misc", label: "Medium pile", note: "Loose cleanup or build debris", boxes: 2 },
+  { id: "large-misc", label: "Large pile", note: "Big loose pile or debris", boxes: 3 },
+];
+
+const chipLabels: Partial<Record<EstimateItemId, string>> = {
+  "mattress-box-spring-small": "Mattress / box spring (full or smaller)",
+  "mattress-box-spring-large": "Mattress / box spring (queen+)",
+  "couch-loveseat": "Couch / loveseat",
+  "recliner-sleeper": "Recliner / sleeper",
+  "small-furniture": "Small furniture",
+  "medium-furniture": "Medium furniture",
+  "large-furniture": "Large furniture",
+  appliance: "Appliance (not fridge or AC)",
+  electronics: "TV / electronics",
+  "yard-waste": "Yard waste (per cubic yard)",
+  "construction-debris": "Construction debris (per ton)",
+};
+
+const pileIds = new Set<EstimateItemId>(["small-misc", "medium-misc", "large-misc"]);
+const chipItems = estimateItems.filter((item) => !pileIds.has(item.id));
 
 const initialSelections: EstimateSelections = {
   items: {},
@@ -25,486 +55,224 @@ const initialSelections: EstimateSelections = {
   approvalChecked: false,
 };
 
-const accessOptions = [
-  { value: "curbside", label: "Curbside", helper: "Subtracts 10% for the easiest pickup" },
-  { value: "inside", label: "Inside home", helper: "Inside home, unit, garage, or office" },
-] as const;
+function PileArt({ boxes }: { boxes: number }) {
+  // Simple stacked-box drawing: more boxes = bigger pile.
+  const spots = [
+    { x: 26, y: 20 },
+    { x: 8, y: 20 },
+    { x: 44, y: 20 },
+  ].slice(0, boxes);
+  return (
+    <svg aria-hidden="true" viewBox="0 0 64 40" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+      <path d="M2 38h60" strokeLinecap="round" />
+      {boxes === 0 ? <path d="M24 20h16M32 12v16" strokeLinecap="round" opacity=".6" /> : null}
+      {spots.map((s, i) => (
+        <rect key={i} x={s.x} y={s.y} width="14" height="17" rx="2" />
+      ))}
+      {boxes >= 2 ? <rect x="17" y="4" width="14" height="15" rx="2" /> : null}
+      {boxes >= 3 ? <rect x="34" y="4" width="14" height="15" rx="2" /> : null}
+    </svg>
+  );
+}
 
-const stairsOptions = [
-  { value: "none", label: "No stairs" },
-  { value: "yes", label: "Yes, there are stairs (+$10)" },
-] as const;
-
-type ApprovalFormState = {
-  approved: boolean;
-  email: string;
-  phone: string;
-  pickupDate: string;
-};
+function priceText(min: number, max: number) {
+  return min === max ? formatCurrency(min) : `${formatCurrency(min)}–${formatCurrency(max)}`;
+}
 
 export function InstantEstimator() {
   const [selections, setSelections] = useState<EstimateSelections>(initialSelections);
-  const [approval, setApproval] = useState<ApprovalFormState>({
-    approved: false,
-    email: "",
-    phone: "",
-    pickupDate: "",
-  });
-  const [submitState, setSubmitState] = useState<"idle" | "submitting" | "success" | "error">(
-    "idle",
-  );
-  const [submitMessage, setSubmitMessage] = useState("");
   const estimate = useMemo(() => calculateEstimate(selections), [selections]);
+  const hasItems = estimate.lineItems.length > 0;
 
-  const cartItems = estimate.lineItems;
-  const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
-  const canEstimate = cartCount > 0;
-  const canSubmitApproval =
-    canEstimate &&
-    approval.approved &&
-    approval.email.trim().includes("@") &&
-    approval.phone.trim().length >= 10 &&
-    selections.zip.trim().length >= 5 &&
-    approval.pickupDate.length > 0;
+  const pile = (["small-misc", "medium-misc", "large-misc"] as PileId[]).find(
+    (id) => (selections.items[id] || 0) > 0,
+  );
 
-  useEffect(() => {
-    if (submitState === "success") {
-      setApproval((current) => ({
-        ...current,
-        approved: false,
-        email: "",
-        phone: "",
-        pickupDate: "",
-      }));
-    }
-  }, [submitState]);
-
-  function setQuantity(itemId: EstimateItemId, nextQuantity: number) {
+  function choosePile(id: PileId | "none") {
     setSelections((current) => ({
       ...current,
       items: {
         ...current.items,
-        [itemId]: Math.max(0, nextQuantity),
+        "small-misc": id === "small-misc" ? 1 : 0,
+        "medium-misc": id === "medium-misc" ? 1 : 0,
+        "large-misc": id === "large-misc" ? 1 : 0,
       },
     }));
   }
 
-  function updateField<K extends keyof EstimateSelections>(key: K, value: EstimateSelections[K]) {
-    setSelections((current) => ({ ...current, [key]: value }));
+  function setQty(id: EstimateItemId, qty: number) {
+    setSelections((current) => ({
+      ...current,
+      items: { ...current.items, [id]: Math.max(0, Math.min(20, qty)) },
+    }));
   }
 
-  function updateApproval<K extends keyof ApprovalFormState>(key: K, value: ApprovalFormState[K]) {
-    setApproval((current) => ({ ...current, [key]: value }));
-  }
-
-  function increment(itemId: EstimateItemId) {
-    setQuantity(itemId, (selections.items[itemId] || 0) + 1);
-  }
-
-  function decrement(itemId: EstimateItemId) {
-    setQuantity(itemId, (selections.items[itemId] || 0) - 1);
-  }
-
-  async function handleApprovalSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    if (!canSubmitApproval) {
-      setSubmitState("error");
-      setSubmitMessage("Please confirm the estimate and fill in your contact details first.");
-      return;
-    }
-
-    setSubmitState("submitting");
-    setSubmitMessage("");
-
-    const response = await fetch("/api/estimate-approval", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        contact: {
-          email: approval.email.trim(),
-          phone: approval.phone.trim(),
-          pickupDate: approval.pickupDate,
-        },
-        estimate: {
-          totalMin: estimate.totalMin,
-          totalMax: estimate.totalMax,
-          tax: estimate.tax,
-          serviceFee: estimate.serviceFee,
-          items: estimate.lineItems,
-        },
-        selections: {
-          zip: selections.zip,
-          access: selections.access,
-          stairs: selections.stairs,
-          disassembly: selections.disassembly,
-          sameDay: selections.sameDay,
-          heavyMaterial: selections.heavyMaterial,
-        },
-      }),
+  const summary = useMemo(() => {
+    const parts = estimate.lineItems.map((line) => {
+      const item = estimateItems.find((i) => i.label === line.label);
+      const name = (item && (chipLabels[item.id] || piles.find((p) => p.id === item.id)?.label)) || line.label;
+      return line.quantity > 1 ? `${name} x${line.quantity}` : name;
     });
+    if (selections.access === "curbside") parts.push("curbside");
+    if (selections.stairs === "yes") parts.push("stairs");
+    if (selections.disassembly) parts.push("needs disassembly");
+    return parts.join(", ");
+  }, [estimate.lineItems, selections.access, selections.stairs, selections.disassembly]);
 
-    const data = (await response.json().catch(() => null)) as { message?: string } | null;
-
-    if (!response.ok) {
-      setSubmitState("error");
-      setSubmitMessage(data?.message || "We could not send the request. Please call or text us.");
-      return;
-    }
-
-    setSubmitState("success");
-    setSubmitMessage(
-      data?.message ||
-        "Your estimate approval was sent. We will follow up to confirm your pickup window.",
-    );
-  }
+  const rangeText = hasItems ? priceText(estimate.totalMin, estimate.totalMax) : null;
+  const smsBody = hasItems
+    ? `Hi Rain City, I used the instant quote: ${summary}. Estimate ${rangeText}. Here's a photo:`
+    : "Hi Rain City, here's a photo of what I need removed:";
+  const smsHref = `${company.textHref}?&body=${encodeURIComponent(smsBody)}`;
 
   return (
-    <div className="grid gap-8 xl:grid-cols-[1.15fr_0.85fr]">
-      <div className="space-y-8">
-        <section className="surface-card p-6 sm:p-8">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <h2 className="mt-2 text-2xl font-extrabold text-ink">
-                Add the items you need removed
-              </h2>
-              <p className="mt-3 max-w-2xl text-sm leading-7 text-muted">
-                Start with the item list below. Then use the panel on the right to answer a few
-                quick questions and see your estimated range at the end.
-              </p>
-            </div>
-            <div className="rounded-full border border-brand/20 bg-brand-soft px-4 py-2 text-sm font-bold text-brand-dark">
-              Cart: {cartCount} item{cartCount === 1 ? "" : "s"}
-            </div>
-          </div>
-
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {estimateItems.map((item) => {
-              const quantity = selections.items[item.id] || 0;
-              return (
-                <article
-                  key={item.id}
-                  className="rounded-[1.75rem] border border-line bg-white p-5 shadow-sm"
-                >
-                  <div className="flex h-full flex-col justify-between gap-6">
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted">
-                        Price each
-                      </p>
-                      <h3 className="mt-3 text-xl font-bold text-ink">{item.label}</h3>
-                      <p className="mt-2 text-sm leading-7 text-muted">{item.helper}</p>
-                    </div>
-
-                    <div className="flex items-end justify-between gap-4">
-                      <div>
-                        <p className="text-2xl font-extrabold text-brand-dark">
-                          {item.min === item.max
-                            ? formatCurrency(item.min)
-                            : `${formatCurrency(item.min)}-${formatCurrency(item.max)}`}
-                        </p>
-                        <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                          Price each
-                        </p>
-                      </div>
-
-                      <div className="flex items-center gap-2 rounded-full border border-line bg-surfaceStrong p-1">
-                        <button
-                          type="button"
-                          onClick={() => decrement(item.id)}
-                          className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-xl font-bold text-brand-dark"
-                          aria-label={`Decrease ${item.label}`}
-                        >
-                          -
-                        </button>
-                        <span className="w-8 text-center text-base font-bold text-ink">
-                          {quantity}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => increment(item.id)}
-                          className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-xl font-bold text-navy"
-                          aria-label={`Increase ${item.label}`}
-                        >
-                          +
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-
+    <div className="mx-auto max-w-3xl">
+      <h2 className="q-h">1. How big is the loose pile?</h2>
+      <div className="q-load" role="group" aria-label="Loose pile size">
+        {piles.map((option) => {
+          const item = option.id === "none" ? null : estimateItems.find((i) => i.id === option.id);
+          const active = option.id === "none" ? !pile : pile === option.id;
+          return (
+            <button
+              key={option.id}
+              type="button"
+              className="q-opt"
+              aria-pressed={active}
+              onClick={() => choosePile(option.id)}
+            >
+              <PileArt boxes={option.boxes} />
+              <span>{option.label}</span>
+              <small>{item ? priceText(item.min, item.max) : option.note}</small>
+            </button>
+          );
+        })}
       </div>
 
-      <aside className="space-y-6">
-        <section className="overflow-hidden rounded-[2rem] bg-brand-dark text-white shadow-lift">
-          <div className="bg-[radial-gradient(circle_at_top_left,rgba(82,201,255,0.24),transparent_30%),linear-gradient(135deg,rgba(10,27,50,1),rgba(20,78,117,0.96))] p-7 sm:p-8">
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-white/60">Your cart</p>
-            <h2 className="mt-2 text-2xl font-extrabold">Review items and answer a few questions</h2>
-
-            <div className="mt-6 space-y-3">
-              {cartItems.length > 0 ? (
-                cartItems.map((item) => (
-                  <div
-                    key={item.label}
-                    className="rounded-2xl border border-white/10 bg-white/6 px-4 py-4"
-                  >
-                    <div className="flex items-center justify-between gap-4">
-                      <div>
-                        <p className="text-sm font-semibold text-white">{item.label}</p>
-                        <p className="mt-1 text-xs uppercase tracking-[0.14em] text-white/60">
-                          Qty {item.quantity}
-                        </p>
-                      </div>
-                      <p className="text-sm font-bold text-white">
-                        {item.min === item.max
-                          ? formatCurrency(item.min)
-                          : `${formatCurrency(item.min)}-${formatCurrency(item.max)}`}
-                      </p>
-                    </div>
-                  </div>
-                ))
+      <h2 className="q-h">2. Add specific items</h2>
+      <p className="mb-3 text-sm text-muted">Tap to add. Tap + for more than one.</p>
+      <ul className="q-chips">
+        {chipItems.map((item) => {
+          const qty = selections.items[item.id] || 0;
+          const label = chipLabels[item.id] || item.label;
+          return (
+            <li key={item.id} className={`q-chip list-none${qty > 0 ? " on" : ""}`}>
+              {qty > 0 ? (
+                <>
+                  <span>{label}</span>
+                  <button type="button" onClick={() => setQty(item.id, qty - 1)} aria-label={`Remove one ${label}`}>
+                    −
+                  </button>
+                  <span className="qty" aria-live="polite">
+                    {qty}
+                  </span>
+                  <button type="button" className="plus" onClick={() => setQty(item.id, qty + 1)} aria-label={`Add another ${label}`}>
+                    +
+                  </button>
+                </>
               ) : (
-                <div className="rounded-2xl border border-dashed border-white/15 bg-white/5 px-4 py-5 text-sm text-white/72">
-                  Add items to your cart to get started.
-                </div>
+                <>
+                  <button type="button" className="add" onClick={() => setQty(item.id, 1)}>
+                    {label}
+                  </button>
+                  <button type="button" className="plus" onClick={() => setQty(item.id, 1)} aria-label={`Add ${label}`}>
+                    +
+                  </button>
+                </>
               )}
-            </div>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="mt-3 text-sm text-muted">
+        Hot tub, piano, fridge or something else? Text a photo and we&apos;ll price it.
+      </p>
 
-            <div className="mt-6 space-y-5 rounded-[1.5rem] border border-white/10 bg-white/6 p-5">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/60">
-                  Quick questions
-                </p>
-                <p className="mt-2 text-sm leading-7 text-white/72">
-                  These details help us show a cleaner estimate before you call or text.
-                </p>
-              </div>
+      <h2 className="q-h">3. Anything about the pickup?</h2>
+      <div className="q-toggles">
+        <label className="q-toggle">
+          <input
+            type="checkbox"
+            checked={selections.access === "curbside"}
+            onChange={(e) =>
+              setSelections((c) => ({ ...c, access: e.target.checked ? "curbside" : "inside" }))
+            }
+          />
+          <span>
+            Curbside pickup
+            <small>Saves 10% on items</small>
+          </span>
+        </label>
+        <label className="q-toggle">
+          <input
+            type="checkbox"
+            checked={selections.stairs === "yes"}
+            onChange={(e) => setSelections((c) => ({ ...c, stairs: e.target.checked ? "yes" : "none" }))}
+          />
+          <span>
+            Stairs
+            <small>Adds $10</small>
+          </span>
+        </label>
+        <label className="q-toggle">
+          <input
+            type="checkbox"
+            checked={selections.disassembly}
+            onChange={(e) => setSelections((c) => ({ ...c, disassembly: e.target.checked }))}
+          />
+          <span>
+            Needs taking apart
+            <small>Adds $25–$95</small>
+          </span>
+        </label>
+      </div>
 
-              <div>
-                <p className="text-sm font-semibold text-white">Where is the pickup?</p>
-                <div className="mt-3 grid gap-3">
-                  {accessOptions.map((option) => (
-                    <button
-                      key={option.value}
-                      type="button"
-                      onClick={() => updateField("access", option.value)}
-                      className={`rounded-2xl border px-4 py-4 text-left ${
-                        selections.access === option.value
-                          ? "border-white/40 bg-white text-brand-dark"
-                          : "border-white/10 bg-white/6 text-white"
-                      }`}
-                    >
-                      <p className="text-sm font-bold">{option.label}</p>
-                      <p
-                        className={`mt-1 text-xs leading-6 ${
-                          selections.access === option.value ? "text-brand-dark/80" : "text-white/70"
-                        }`}
-                      >
-                        {option.helper}
-                      </p>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-1">
-                <label className="space-y-2">
-                  <span className="text-sm font-semibold text-white">Stairs</span>
-                  <select
-                    value={selections.stairs}
-                    onChange={(event) =>
-                      updateField("stairs", event.target.value as EstimateSelections["stairs"])
-                    }
-                    className="w-full rounded-2xl border border-white/10 bg-white px-4 py-3 text-sm text-ink outline-none focus:border-brand"
-                  >
-                    {stairsOptions.map((option) => (
-                      <option key={option.value} value={option.value}>
-                        {option.label}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-
-              <div className="grid gap-3">
-                {[
-                  { key: "disassembly", label: "Needs disassembly" },
-                ].map((option) => {
-                  const checked = selections[option.key as keyof EstimateSelections] as boolean;
-                  return (
-                    <label
-                      key={option.key}
-                      className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/6 px-4 py-3 text-sm text-white"
-                    >
-                      <input
-                        type="checkbox"
-                        checked={checked}
-                        onChange={(event) =>
-                          updateField(
-                            option.key as keyof EstimateSelections,
-                            event.target.checked as never,
-                          )
-                        }
-                      />
-                      <span>{option.label}</span>
-                    </label>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="mt-6 rounded-[1.5rem] border border-white/10 bg-white p-5 text-ink">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted">
-                Total including tax and service fee
-              </p>
-              <p className="mt-3 text-4xl font-extrabold tracking-tight">
-                {canEstimate
-                  ? `${formatCurrency(estimate.totalMin)}-${formatCurrency(estimate.totalMax)}`
-                  : "$0-$0"}
-              </p>
-              <p className="mt-3 text-sm leading-7 text-muted">{estimate.confidenceNote}</p>
+      <div className="q-total" aria-live="polite">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Your estimated range</p>
+        <p className="range">{rangeText ?? "Tap a pile or items"}</p>
+        <p className="mt-1 text-sm text-muted">
+          {hasItems
+            ? `Includes the ${formatCurrency(SERVICE_FEE)} service fee and estimated tax. We confirm the final price from your photo.`
+            : "Your range updates as you tap. Pickups start at $60."}
+        </p>
+        {hasItems ? (
+          <details className="mt-2 text-sm text-muted">
+            <summary className="cursor-pointer font-semibold text-ink">See breakdown</summary>
+            <ul className="mt-2 grid gap-1">
+              {estimate.lineItems.map((line) => (
+                <li key={line.label} className="flex justify-between gap-4">
+                  <span>
+                    {line.label}
+                    {line.quantity > 1 ? ` x${line.quantity}` : ""}
+                  </span>
+                  <span>{priceText(line.min, line.max)}</span>
+                </li>
+              ))}
               {estimate.serviceFee ? (
-                <div className="flex items-center justify-between gap-4">
-                  <p className="mt-4 text-sm font-semibold text-ink">Service fee included</p>
-                  <p className="mt-4 text-sm font-bold text-ink">
-                    {formatCurrency(estimate.serviceFee.min)}
-                  </p>
-                </div>
+                <li className="flex justify-between gap-4">
+                  <span>Service fee</span>
+                  <span>{formatCurrency(estimate.serviceFee.min)}</span>
+                </li>
               ) : null}
               {estimate.tax ? (
-                <div className="flex items-center justify-between gap-4">
-                  <p className="mt-2 text-sm font-semibold text-ink">
-                    Estimated tax ({Math.round(estimate.tax.rate * 1000) / 10}%)
-                  </p>
-                  <p className="mt-2 text-sm font-bold text-ink">
-                    {estimate.tax.min === estimate.tax.max
-                      ? formatCurrency(estimate.tax.min)
-                      : `${formatCurrency(estimate.tax.min)}-${formatCurrency(estimate.tax.max)}`}
-                  </p>
-                </div>
+                <li className="flex justify-between gap-4">
+                  <span>Estimated tax ({Math.round(estimate.tax.rate * 1000) / 10}%)</span>
+                  <span>{priceText(estimate.tax.min, estimate.tax.max)}</span>
+                </li>
               ) : null}
-            </div>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                className="cta-secondary"
-                href={company.textHref}
-              >
-                Text a Photo
-              </a>
-            </div>
-
-            <form onSubmit={handleApprovalSubmit} className="mt-6 rounded-[1.5rem] border border-white/10 bg-white/6 p-5">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/60">
-                Ready to move forward?
-              </p>
-              <h3 className="mt-2 text-xl font-extrabold text-white">Let&apos;s Get Your Project Scheduled</h3>
-              <label className="mt-5 flex items-start gap-3 rounded-2xl border border-white/10 bg-white/6 px-4 py-4 text-sm text-white">
-                <input
-                  type="checkbox"
-                  checked={approval.approved}
-                  onChange={(event) => updateApproval("approved", event.target.checked)}
-                  className="mt-1"
-                />
-                <span>I&apos;m ready for Rain City Sanitation to follow up.</span>
-              </label>
-
-              <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                <label className="space-y-2">
-                  <span className="text-sm font-semibold text-white">Email</span>
-                  <input
-                    type="email"
-                    value={approval.email}
-                    onChange={(event) => updateApproval("email", event.target.value)}
-                    placeholder="you@example.com"
-                    className="w-full rounded-2xl border border-white/10 bg-white px-4 py-3 text-sm text-ink outline-none focus:border-brand"
-                  />
-                </label>
-
-                <label className="space-y-2">
-                  <span className="text-sm font-semibold text-white">Phone</span>
-                  <input
-                    type="tel"
-                    value={approval.phone}
-                    onChange={(event) => updateApproval("phone", event.target.value)}
-                    placeholder="(206) 555-0123"
-                    className="w-full rounded-2xl border border-white/10 bg-white px-4 py-3 text-sm text-ink outline-none focus:border-brand"
-                  />
-                </label>
-              </div>
-
-              <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                <label className="space-y-2">
-                  <span className="text-sm font-semibold text-white">ZIP code</span>
-                  <input
-                    type="text"
-                    value={selections.zip}
-                    onChange={(event) => updateField("zip", event.target.value)}
-                    placeholder="98108"
-                    className="w-full rounded-2xl border border-white/10 bg-white px-4 py-3 text-sm text-ink outline-none focus:border-brand"
-                  />
-                </label>
-
-                <label className="space-y-2">
-                  <span className="text-sm font-semibold text-white">Preferred pickup date</span>
-                  <input
-                    type="date"
-                    min={new Date().toISOString().split("T")[0]}
-                    value={approval.pickupDate}
-                    onChange={(event) => updateApproval("pickupDate", event.target.value)}
-                    className="w-full rounded-2xl border border-white/10 bg-white px-4 py-3 text-sm text-ink outline-none focus:border-brand"
-                  />
-                </label>
-              </div>
-
-              <p className="mt-3 text-xs leading-6 text-white/60">
-                We use your ZIP code to confirm service availability and final scheduling.
-              </p>
-
-              {submitMessage ? (
-                <div
-                  className={`mt-4 rounded-2xl px-4 py-3 text-sm ${
-                    submitState === "success"
-                      ? "bg-emerald-500/15 text-emerald-100"
-                      : "bg-amber-500/15 text-amber-100"
-                  }`}
-                >
-                  {submitMessage}
-                </div>
-              ) : null}
-
-              <button
-                type="submit"
-                disabled={submitState === "submitting" || !canSubmitApproval}
-                className="mt-5 inline-flex min-h-[3.25rem] items-center justify-center rounded-full bg-brand px-6 text-sm font-bold text-navy transition hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {submitState === "submitting" ? "Sending request..." : "Confirm this estimate"}
-              </button>
-            </form>
-          </div>
-        </section>
-
-        <section className="surface-card p-6">
-          <h3 className="text-xl font-extrabold text-ink">Need a custom or specialty pickup?</h3>
-          <p className="mt-3 text-sm leading-7 text-muted">
-            If you do not see the item you need, or the job involves a specialty pickup, call or
-            text us for a fast custom quote. We will make the next step easy.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <a className="cta-secondary" href={company.phoneHref}>
-              Call Now
-            </a>
-            <a className="cta-secondary" href={company.textHref}>
-              Text for Custom Quote
-            </a>
-          </div>
-        </section>
-      </aside>
+            </ul>
+          </details>
+        ) : null}
+        <div className="ctas">
+          <a className="btn btn-sky" href={smsHref}>
+            <CameraIcon />
+            Text a photo to lock it in
+          </a>
+          <a className="btn btn-ghost" href={company.phoneHref}>
+            <PhoneIcon />
+            Call {company.phoneDisplay}
+          </a>
+        </div>
+      </div>
     </div>
   );
 }

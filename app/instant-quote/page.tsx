@@ -15,8 +15,8 @@ export default function InstantQuotePage() {
     <>
       <PageHero
         eyebrow="Instant Estimate"
-        title="Build your pickup, answer a few quick questions, and see your estimate"
-        copy="Add the items you need removed, move through a simple checkout flow, and get an estimated range. If your job is more specialized, call or text us and we will price it quickly."
+        title="Instant junk removal price range"
+        copy="Tap your pile size and any big items. Your price range updates as you go. Then text us a photo to lock it in."
         showCtas={false}
       />
 

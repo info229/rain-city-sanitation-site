@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { BaSet } from "@/components/ba-set";
 import { BaSlider } from "@/components/ba-slider";
 import { junkArt, roofArt, washArt } from "@/components/home-art";
 import {
@@ -16,6 +17,7 @@ import {
 import { resourceLinks } from "@/lib/content";
 import { areas, company, testimonials } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
+import { baPairs } from "@/lib/work";
 
 export const metadata: Metadata = pageMetadata({
   title: "Junk Removal Seattle & Eastside, Same-Day Pickup | Rain City Sanitation",
@@ -206,20 +208,29 @@ export default function HomePage() {
       </section>
 
       <section className="sec-tight" id="results" aria-labelledby="ba-h">
-        <div className="wrap ba-grid">
-          <div>
-            <span className="eyebrow">Real job</span>
-            <h2 id="ba-h" className="h2">
-              Carport cleanout.
-            </h2>
-            <p className="lede">Drag to compare.</p>
+        <div className="wrap">
+          <div className="ba-grid">
+            <div>
+              <span className="eyebrow">Real jobs</span>
+              <h2 id="ba-h" className="h2">
+                Before &amp; after.
+              </h2>
+              <p className="lede">Drag to compare.</p>
+            </div>
+            <figure className="ba-item">
+              <BaSlider
+                before={baPairs.carport.before}
+                after={baPairs.carport.after}
+                beforeAlt={baPairs.carport.beforeAlt}
+                afterAlt={baPairs.carport.afterAlt}
+              />
+              <figcaption className="ba-cap">{baPairs.carport.caption}</figcaption>
+            </figure>
           </div>
-          <div>
-            <BaSlider
-              before="/img/slider-carport-before-1600.webp"
-              after="/img/slider-carport-after-1600.webp"
-              beforeAlt="Before: carport piled with furniture, a cabinet, boxes, bags and household junk"
-              afterAlt="After: the carport cleared and swept down to bare concrete"
+          <div className="mt-8">
+            <BaSet
+              pairs={[baPairs.patio, baPairs.sideyard, baPairs.garage]}
+              comingSoon={["Pressure washing before/after"]}
             />
           </div>
         </div>

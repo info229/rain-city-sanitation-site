@@ -6,8 +6,10 @@ import { FaqAccordion } from "@/components/faq-accordion";
 import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
+import { WorkEvidence } from "@/components/work-evidence";
 import { faqSchema, serviceSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
+import { baPairs, jobPhotos } from "@/lib/work";
 
 const path = "/storm-debris-yard-waste-removal";
 const description =
@@ -126,6 +128,13 @@ export default function StormDebrisPage() {
           </figure>
         </div>
       </section>
+
+      <WorkEvidence
+        title="Real yard and storm cleanups."
+        folder="storm"
+        pairs={[baPairs.sideyard, baPairs.patio]}
+        photos={[jobPhotos.stormBranches, jobPhotos.stormLogs, jobPhotos.brushPile, jobPhotos.yardLeaves]}
+      />
 
       <section className="section-space">
         <div className="container-shell">

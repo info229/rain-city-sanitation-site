@@ -74,3 +74,9 @@ Based on the live site commit `f3c67f0` (main) and the drafts in `RCS-SEO-Drafts
 2. On GitHub (info229/rain-city-sanitation-site), open a pull request from `seo/foundation` into `main`. If Vercel is connected, the pull request gets a preview URL you can check first.
 3. Merge the pull request. If the Vercel project is connected to the repo, it deploys `main` to production automatically.
 4. After it's live, submit `https://www.raincitysanitation.com/sitemap.xml` in Google Search Console and use URL Inspection on the three new pages.
+
+## Night redesign, round 3
+
+- Adding job photos: drop images into `public/img/jobs/<service>/` (`roof`, `pressure-washing`, `junk`, `storm`) and redeploy. They appear in that page's "Our work" gallery automatically, and the file name becomes the caption (e.g. `driveway-before.webp` becomes "Driveway before"). Remove EXIF/location data first, and avoid faces, license plates and house numbers. Until a folder has photos, the page shows a "Job photos coming soon" placeholder.
+- Before/after pairs live in `lib/work.ts`.
+- Instant quote: prices in `lib/estimator.ts` are unchanged. Only the flow changed (one screen, live range, text-a-photo CTA). The old approval form was removed from the page; `app/api/estimate-approval` is no longer called.

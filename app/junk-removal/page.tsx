@@ -7,9 +7,11 @@ import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { ScrollScene } from "@/components/scenes/scroll-scene";
 import { SectionHeading } from "@/components/section-heading";
+import { WorkEvidence } from "@/components/work-evidence";
 import { company, faqs } from "@/lib/data";
 import { faqSchema, serviceSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
+import { baPairs, jobPhotos } from "@/lib/work";
 
 const path = "/junk-removal";
 const description =
@@ -84,6 +86,13 @@ export default function JunkRemovalPage() {
           </li>
         </ul>
       </PageHero>
+
+      <WorkEvidence
+        title="Cleared, loaded, hauled."
+        folder="junk"
+        pairs={[baPairs.carport, baPairs.patio, baPairs.sideyard, baPairs.garage]}
+        photos={[jobPhotos.truckWood]}
+      />
 
       <section className="section-space">
         <div className="container-shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">

@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { ScrollScene } from "@/components/scenes/scroll-scene";
 import { SectionHeading } from "@/components/section-heading";
+import { WorkEvidence } from "@/components/work-evidence";
 import { company } from "@/lib/data";
 import { faqSchema, serviceSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
@@ -67,6 +68,14 @@ export default function RoofMossRemovalPage() {
         title="Roof Moss Removal in Kirkland, Bellevue and Seattle"
         copy="Western Washington's wet winters grow moss fast, and moss holds water against your shingles. Rain City Sanitation removes it by hand and clears the roof, and you stay safely on the ground."
         ctaProps={ctaProps}
+      />
+
+      <WorkEvidence
+        eyebrow="Why trust us"
+        title="Local, licensed and well reviewed."
+        folder="roof"
+        quote={{ text: "…general yard cleanup and gutter clearance…", author: "Liz C., Google review" }}
+        emptyLabel="Roof job photos coming soon"
       />
 
       <section className="section-space bg-white">

@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { ScrollScene } from "@/components/scenes/scroll-scene";
 import { SectionHeading } from "@/components/section-heading";
+import { WorkEvidence } from "@/components/work-evidence";
 import { company } from "@/lib/data";
 import { faqSchema, serviceSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
@@ -71,6 +72,13 @@ export default function PressureWashingPage() {
         title="Pressure Washing for Driveways, Decks, Siding and Fences"
         copy="Moss, algae and grime make concrete slick and dark through the Northwest winter. We wash it back to clean."
         ctaProps={ctaProps}
+      />
+
+      <WorkEvidence
+        eyebrow="Why trust us"
+        title="Local, licensed and well reviewed."
+        folder="pressure-washing"
+        emptyLabel="Pressure washing job photos coming soon"
       />
 
       <section className="section-space bg-white">
