@@ -1,15 +1,15 @@
 export const company = {
   name: "Rain City Sanitation",
   tagline: "Clean Spaces. Happy Faces.",
-  phoneDisplay: "(206) 920-2256",
-  phoneHref: "tel:+12069202256",
-  textHref: "sms:+12069202256",
+  phoneDisplay: "(206) 973-6485",
+  phoneHref: "tel:+12069736485",
+  textHref: "sms:+12069736485",
   email: "info@raincitysanitation.com",
   instagramHref: "https://www.instagram.com/rain_city_sanitation/",
   serviceArea: "Greater Seattle & Eastside",
   serviceAreaLong:
     "Greater Seattle, Bellevue, Kirkland, Renton, Kent, Lynnwood, Redmond, Shoreline, Issaquah, Bothell, Sammamish, Woodinville, Kenmore, Mercer Island, Newcastle, and nearby Eastside communities.",
-  address: "Seattle, WA",
+  address: "Kirkland, WA",
 };
 
 export const navLinks = [
@@ -19,6 +19,14 @@ export const navLinks = [
   { href: "/what-we-take", label: "What We Take" },
   { href: "/areas-we-serve", label: "Areas We Serve" },
   { href: "/blog", label: "Junk Tips" },
+];
+
+export const serviceLinks = [
+  { href: "/", label: "Junk Removal" },
+  { href: "/storm-debris-yard-waste-removal", label: "Storm & Yard Waste" },
+  { href: "/roof-moss-removal", label: "Roof Moss Removal" },
+  { href: "/pressure-washing", label: "Pressure Washing" },
+  { href: "/business-services", label: "Business Services" },
 ];
 
 export const trustPoints = [
@@ -65,12 +73,17 @@ export const processSteps = [
   },
 ];
 
-export const serviceCards = [
+export const serviceCards: { title: string; description: string; href?: string; linkLabel?: string }[] = [
   { title: "Furniture", description: "Couches, recliners, dressers, tables, shelving, office furniture, and bulky pieces." },
   { title: "Mattresses", description: "Mattresses, box springs, bed frames, and bedroom furniture ready for haul-away." },
   { title: "Appliances", description: "Washers, dryers, refrigerators, ovens, dishwashers, and other large household units." },
   { title: "Electronics", description: "TVs, monitors, computers, printers, and outdated electronics that need proper disposal." },
-  { title: "Yard Debris", description: "Branches, brush, bagged clippings, storm cleanup, and landscape haul-away." },
+  {
+    title: "Yard Debris",
+    description: "Branches, brush, bagged clippings, storm cleanup, and landscape haul-away.",
+    href: "/storm-debris-yard-waste-removal",
+    linkLabel: "Storm debris & yard waste removal",
+  },
   { title: "Garage Cleanouts", description: "Boxes, broken gear, old shelving, bulky storage, and full garage resets." },
   { title: "Storage Units", description: "Move-out cleanups, abandoned contents, and fast unit clear-outs on deadline." },
   { title: "Construction Debris", description: "Demo scraps, wood, drywall, concrete, and contractor cleanup support." },

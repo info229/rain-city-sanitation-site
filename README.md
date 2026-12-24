@@ -1,6 +1,6 @@
 # Rain City Sanitation Website
 
-Production-ready retail junk removal website for Rain City Sanitation, built with Next.js, TypeScript, and Tailwind CSS.
+Production-ready junk removal website for Rain City Sanitation, built with Next.js, TypeScript, and Tailwind CSS.
 
 ## What is included
 

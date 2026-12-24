@@ -4,17 +4,20 @@ import Link from "next/link";
 import { AreaChips } from "@/components/area-chips";
 import { BeforeAfterGallery } from "@/components/before-after-gallery";
 import { CtaGroup } from "@/components/cta-group";
+import { MoreServices } from "@/components/more-services";
 import { SectionHeading } from "@/components/section-heading";
 import { TestimonialCards } from "@/components/testimonial-cards";
 import { resourceLinks } from "@/lib/content";
 import { company, companyProof, trustPoints } from "@/lib/data";
 import { getReviews } from "@/lib/reviews";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Retail Junk Removal Seattle",
+export const metadata: Metadata = pageMetadata({
+  title: "Junk Removal Seattle & Eastside, Same-Day Pickup | Rain City Sanitation",
   description:
-    "Same-day and next-day retail junk removal across Seattle and the Eastside with fast quotes, fair pricing, and local crews.",
-};
+    "Local junk removal in Seattle, Kirkland, Bellevue and Redmond. Pickups start at $60. Text a photo for a fast quote. Furniture, appliances, yard waste, cleanouts. Evenings and weekends available.",
+  path: "/",
+});
 
 export default async function HomePage() {
   const { reviews, source, averageRating, totalRatings } = await getReviews();
@@ -25,15 +28,17 @@ export default async function HomePage() {
         <div className="container-shell grid gap-10 py-16 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-24">
           <div>
             <span className="eyebrow border-brand/20 bg-white/80 text-brand-dark shadow-sm">
-              Retail Junk Removal | Greater Seattle & Eastside
+              Local Junk Removal | Greater Seattle & Eastside
             </span>
             <h1 className="max-w-3xl text-balance text-4xl font-extrabold tracking-tight text-brand-dark sm:text-5xl lg:text-6xl">
-              Great Pricing. Fast Service. Zero Hassle. Book Now
+              Junk Removal in Seattle and the Eastside, Fast Quotes, Fair Prices
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg">
               Same-day and next-day junk removal across Greater Seattle and the Eastside. Great
-              pricing, fast response, and reliable local crews.
+              pricing, fast response, and reliable local crews. Text a photo and we&apos;ll reply
+              with a price.
             </p>
+            <p className="mt-3 text-base font-bold text-brand-dark sm:text-lg">Pickups start at $60.</p>
             <div className="mt-8">
               <CtaGroup includeEstimate />
             </div>
@@ -137,6 +142,8 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <MoreServices className="section-space" />
+
       <section className="section-space bg-white">
         <div className="container-shell rounded-[2rem] border border-brand/15 bg-brand-soft/70 p-8 shadow-sm sm:p-10">
           <div className="grid gap-8 lg:grid-cols-[1fr_20rem] lg:items-center">
@@ -151,7 +158,7 @@ export default async function HomePage() {
             </div>
             <div className="lg:justify-self-end">
               <Link className="cta-primary" href="/instant-quote">
-                Start Shopping
+                Start my estimate
               </Link>
             </div>
           </div>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaGroup } from "@/components/cta-group";
@@ -21,10 +22,11 @@ export async function generateMetadata({ params }: IndustryPageProps): Promise<M
     return {};
   }
 
-  return {
-    title: industry.name,
+  return pageMetadata({
+    title: `${industry.name} | Rain City Sanitation`,
     description: industry.description,
-  };
+    path: `/business-services/${industry.slug}`,
+  });
 }
 
 export default async function IndustryDetailPage({ params }: IndustryPageProps) {

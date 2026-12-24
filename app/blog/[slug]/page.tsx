@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaGroup } from "@/components/cta-group";
@@ -21,10 +22,11 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     return {};
   }
 
-  return {
-    title: post.title,
+  return pageMetadata({
+    title: `${post.title} | Rain City Sanitation`,
     description: post.description,
-  };
+    path: `/blog/${post.slug}`,
+  });
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {

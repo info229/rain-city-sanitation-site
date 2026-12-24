@@ -41,7 +41,7 @@ export function TestimonialCards({
                 <p className="mt-2 text-sm leading-7 text-white/75">
                   {source === "google"
                     ? `Live Google review content${totalRatings ? ` from ${totalRatings}+ ratings` : ""}.`
-                    : "Curated Rain City testimonials while the live Google connection is being finalized."}
+                    : "Rated 5.0 on Google."}
                 </p>
               </div>
             </div>

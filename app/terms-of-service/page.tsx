@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/page-hero";
 import { company } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Terms of Service",
+export const metadata: Metadata = pageMetadata({
+  title: "Terms of Service | Rain City Sanitation",
   description:
     "Read the terms governing use of the Rain City Sanitation website, estimates, scheduling, and service communication.",
-};
+  path: "/terms-of-service",
+});
 
 export default function TermsOfServicePage() {
   return (

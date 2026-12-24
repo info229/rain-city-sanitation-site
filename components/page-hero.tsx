@@ -1,13 +1,15 @@
-import { CtaGroup } from "@/components/cta-group";
+import { CtaGroup, type CtaGroupProps } from "@/components/cta-group";
 
 type PageHeroProps = {
   eyebrow: string;
   title: string;
   copy: string;
   showCtas?: boolean;
+  ctaProps?: CtaGroupProps;
+  children?: React.ReactNode;
 };
 
-export function PageHero({ eyebrow, title, copy, showCtas = true }: PageHeroProps) {
+export function PageHero({ eyebrow, title, copy, showCtas = true, ctaProps, children }: PageHeroProps) {
   return (
     <section className="bg-brand-dark text-white">
       <div className="container-shell py-16 sm:py-20">
@@ -18,9 +20,10 @@ export function PageHero({ eyebrow, title, copy, showCtas = true }: PageHeroProp
         <p className="mt-6 max-w-2xl text-base leading-8 text-white/78 sm:text-lg">{copy}</p>
         {showCtas ? (
           <div className="mt-8">
-            <CtaGroup />
+            <CtaGroup {...ctaProps} />
           </div>
         ) : null}
+        {children}
       </div>
     </section>
   );

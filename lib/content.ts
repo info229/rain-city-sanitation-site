@@ -277,7 +277,7 @@ export const industryPages: IndustryPage[] = [
     name: "Retail Companies",
     shortLabel: "Retail",
     description:
-      "Retail junk removal support for stores, backrooms, fixture swaps, overstock cleanup, and haul-away jobs that need to stay fast and simple.",
+      "Junk removal support for retail stores, backrooms, fixture swaps, overstock cleanup, and haul-away jobs that need to stay fast and simple.",
     intro:
       "Retail teams need speed, clear pricing, and a crew that understands how to work around operating stores, storage areas, and changing fixtures.",
     valuePoints: [

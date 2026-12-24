@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import { MobileCtaBar } from "@/components/mobile-cta-bar";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { JsonLd } from "@/components/json-ld";
 import { company } from "@/lib/data";
 import { localBusinessSchema } from "@/lib/schema";
+import { defaultOgImage, siteUrl } from "@/lib/seo";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -14,7 +15,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.raincitysanitation.com"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Rain City Sanitation | Fast Seattle Junk Removal",
     template: "%s | Rain City Sanitation",
@@ -23,6 +24,16 @@ export const metadata: Metadata = {
     "Fast, affordable junk removal across Greater Seattle and the Eastside. Text a photo, get a clear quote, and book same-day or next-day haul-away.",
   icons: {
     icon: "/favicon.png",
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName: company.name,
+    images: [defaultOgImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [defaultOgImage.url],
   },
 };
 
@@ -38,23 +49,7 @@ export default function RootLayout({
         <main>{children}</main>
         <SiteFooter />
         <MobileCtaBar />
-        <Script
-          id="local-business-schema"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
-        />
-        <Script
-          id="brand-note"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: company.name,
-              slogan: company.tagline,
-            }),
-          }}
-        />
+        <JsonLd data={localBusinessSchema} />
       </body>
     </html>
   );

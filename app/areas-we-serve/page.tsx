@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { AreaChips } from "@/components/area-chips";
 import { CtaGroup } from "@/components/cta-group";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { company } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Areas We Serve",
+export const metadata: Metadata = pageMetadata({
+  title: "Areas We Serve | Rain City Sanitation",
   description:
     "Local junk removal service across Greater Seattle, Bellevue, Kirkland, Renton, Kent, Lynnwood, and nearby communities.",
-};
+  path: "/areas-we-serve",
+});
 
 export default function AreasWeServePage() {
   return (

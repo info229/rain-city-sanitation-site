@@ -29,9 +29,10 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
               <span className="text-base font-bold text-ink">{item.question}</span>
               <span className="text-2xl font-light text-brand-dark">{isOpen ? "-" : "+"}</span>
             </button>
-            {isOpen ? (
-              <div className="border-t border-line px-6 py-5 text-sm leading-7 text-muted">{item.answer}</div>
-            ) : null}
+            {/* Answers stay in the HTML (hidden when closed) so they match the FAQ schema. */}
+            <div className="border-t border-line px-6 py-5 text-sm leading-7 text-muted" hidden={!isOpen}>
+              {item.answer}
+            </div>
           </div>
         );
       })}

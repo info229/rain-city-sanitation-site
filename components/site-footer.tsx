@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { company, navLinks, areas } from "@/lib/data";
+import { company, navLinks, areas, serviceLinks } from "@/lib/data";
 import { resourceLinks } from "@/lib/content";
 import { Logo } from "@/components/logo";
 
@@ -10,7 +10,7 @@ export function SiteFooter() {
         <div className="space-y-5">
           <Logo dark />
           <p className="max-w-md text-sm leading-7 text-white/72">
-            {company.tagline} Retail junk removal across {company.serviceArea}. Fast quotes,
+            {company.tagline} Junk removal and cleanouts across Greater Seattle &amp; the Eastside. Fast quotes,
             straightforward pricing, and local crews that make haul-away feel easy.
           </p>
           {company.instagramHref ? (
@@ -48,12 +48,21 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href="/business-services" className="hover:text-white">
-                Business Services
-              </Link>
-            </li>
           </ul>
+          <div className="mt-8">
+            <h2 className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-white/70">
+              Services
+            </h2>
+            <ul className="space-y-3 text-sm text-white/80">
+              {serviceLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="hover:text-white">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <div>

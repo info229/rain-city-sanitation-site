@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { CtaGroup } from "@/components/cta-group";
+import { MoreServices } from "@/components/more-services";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { ServiceGrid } from "@/components/service-grid";
 import { restrictedItems } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "What We Take",
+export const metadata: Metadata = pageMetadata({
+  title: "What We Take | Rain City Sanitation",
   description:
     "See the common junk removal categories Rain City Sanitation handles across Seattle and the Eastside.",
-};
+  path: "/what-we-take",
+});
 
 export default function WhatWeTakePage() {
   return (
@@ -32,6 +35,13 @@ export default function WhatWeTakePage() {
           </div>
         </div>
       </section>
+
+      <MoreServices
+        eyebrow="Outdoor Cleanup"
+        title="Storm debris, roof moss and pressure washing"
+        copy="Yard debris after a storm, moss on the roof or grimy concrete? The same local crew handles these too."
+        className="section-space pt-0"
+      />
 
       <section className="section-space bg-white">
         <div className="container-shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">

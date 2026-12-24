@@ -191,7 +191,7 @@ export function InstantEstimator() {
                   <div className="flex h-full flex-col justify-between gap-6">
                     <div>
                       <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted">
-                        Retail-style estimate
+                        Price each
                       </p>
                       <h3 className="mt-3 text-xl font-bold text-ink">{item.label}</h3>
                       <p className="mt-2 text-sm leading-7 text-muted">{item.helper}</p>

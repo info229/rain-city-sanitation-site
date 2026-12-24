@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { blogPosts } from "@/lib/content";
 
-export const metadata: Metadata = {
-  title: "Junk Removal Tips",
+export const metadata: Metadata = pageMetadata({
+  title: "Junk Removal Tips | Rain City Sanitation",
   description:
     "Helpful junk removal articles, pricing guidance, and pickup tips for Seattle and the Eastside.",
-};
+  path: "/blog",
+});
 
 export default function BlogPage() {
   return (

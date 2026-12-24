@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { CtaGroup } from "@/components/cta-group";
 import { PageHero } from "@/components/page-hero";
@@ -6,11 +7,12 @@ import { SectionHeading } from "@/components/section-heading";
 import { industryPages } from "@/lib/content";
 import { companyProof } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Business Services",
+export const metadata: Metadata = pageMetadata({
+  title: "Business Services | Rain City Sanitation",
   description:
     "Business junk removal support for contractors, retail companies, real estate agents, property managers, and municipalities across Seattle and the Eastside.",
-};
+  path: "/business-services",
+});
 
 export default function BusinessServicesPage() {
   return (

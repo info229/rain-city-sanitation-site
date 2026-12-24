@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/page-hero";
 import { company } from "@/lib/data";
 
-export const metadata: Metadata = {
-  title: "Accessibility",
+export const metadata: Metadata = pageMetadata({
+  title: "Accessibility | Rain City Sanitation",
   description:
     "Read Rain City Sanitation's accessibility commitment and how to contact the business if you need help using the website.",
-};
+  path: "/accessibility",
+});
 
 export default function AccessibilityPage() {
   return (
