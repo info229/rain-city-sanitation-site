@@ -21,6 +21,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  verification: { google: "0uwVaBbTFCjylcOeZBWfNnxXa_BSyxIYu9w7AoC5trM" },
   title: {
     default: "Junk Removal, Moss & Pressure Washing | Rain City Sanitation",
     template: "%s | Rain City Sanitation",
