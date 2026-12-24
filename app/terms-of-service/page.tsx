@@ -6,7 +6,7 @@ import { company } from "@/lib/data";
 export const metadata: Metadata = pageMetadata({
   title: "Terms of Service | Rain City Sanitation",
   description:
-    "Read the terms governing use of the Rain City Sanitation website, estimates, scheduling, and service communication.",
+    "Terms for using the Rain City Sanitation website, including how online estimates, scheduling, pricing examples and service communication by text work.",
   path: "/terms-of-service",
 });
 

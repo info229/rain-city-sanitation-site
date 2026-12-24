@@ -80,3 +80,45 @@ Based on the live site commit `f3c67f0` (main) and the drafts in `RCS-SEO-Drafts
 - Adding job photos: drop images into `public/img/jobs/<service>/` (`roof`, `pressure-washing`, `junk`, `storm`) and redeploy. They appear in that page's "Our work" gallery automatically, and the file name becomes the caption (e.g. `driveway-before.webp` becomes "Driveway before"). Remove EXIF/location data first, and avoid faces, license plates and house numbers. Until a folder has photos, the page shows a "Job photos coming soon" placeholder.
 - Before/after pairs live in `lib/work.ts`.
 - Instant quote: prices in `lib/estimator.ts` are unchanged. Only the flow changed (one screen, live range, text-a-photo CTA). The old approval form was removed from the page; `app/api/estimate-approval` is no longer called.
+
+## Night redesign, round 4: SEO polish
+
+### Keyword-to-page map (one owner per keyword group)
+| Page | Primary keywords | Notes |
+|---|---|---|
+| `/` | Rain City Sanitation, junk removal + roof moss + pressure washing, Kirkland & Seattle | Brand and multi-service hub. Links out to each service page instead of competing with them. |
+| `/junk-removal` | junk removal Seattle / Eastside / Kirkland / Bellevue | Only page targeting the head term. |
+| `/roof-moss-removal` | roof moss removal, roof cleaning Seattle / Eastside | |
+| `/pressure-washing` | pressure washing, power washing Kirkland / Seattle | |
+| `/storm-debris-yard-waste-removal` | storm debris removal, yard waste removal, downed tree cleanup | |
+| `/instant-quote` | junk removal cost, junk removal price estimate | Transactional (calculator). |
+| `/blog/junk-removal-cost-seattle-eastside` | how much does junk removal cost | Informational; links to `/instant-quote` so the two support each other instead of competing. |
+| `/blog/what-affects-junk-removal-pricing` | junk removal pricing factors | |
+| `/blog/how-to-get-the-fastest-junk-removal-quote` | fast junk removal quote | |
+| `/blog/what-we-take-and-what-needs-approval` | restricted / approval items | Long tail; `/what-we-take` owns the main "what we take" query. |
+| `/what-we-take` | junk removal items, what junk removal takes | |
+| `/areas-we-serve` | service areas, King County, south Snohomish County, city names | |
+| `/business-services` | commercial junk removal Seattle | |
+| `/business-services/*` | contractor debris removal, listing cleanouts for agents, junk removal for retail stores, property management junk removal, municipal junk removal | One audience each. "Retail junk removal" is still avoided as a phrase (see SEO foundation notes). |
+| `/blog`, legal pages | blog hub, policy pages | Not targeting service keywords. |
+
+### What changed
+- Titles: every page has a unique title of 60 characters or less, primary keyword first, brand last. The home title leaves out the city to stay under 60; the H1 carries "Kirkland & Seattle".
+- Descriptions: every page has a unique 140 to 155 character description with a benefit, the $60 starting price where it applies, and a call to action (mostly "Text a photo for a quote").
+- Canonical, Open Graph and Twitter tags come from `pageMetadata()` in `lib/seo.ts` (absolute `https://www.raincitysanitation.com/...` URLs). The storm and pressure washing pages use their own real job photos as OG images (`public/og/`); other pages use the default `/og-image.jpg`. Blog posts use `og:type` article.
+- Headings: exactly one H1 per page with the primary keyword and a location. On the three scroll-scene pages and the home page, the H1 is the small eyebrow line above the big headline (styled the same as before), so the scroll-scene intro headline stays an H2. Scene step cards are now H3s.
+- Structured data (`lib/schema.ts`): one sitewide LocalBusiness + HomeAndConstructionBusiness with @id, logo, image, phone, email, priceRange, City areaServed, locality/region/country only, Mo to Su 08:00 to 21:00, hasMap, sameAs (Facebook, Instagram, Google Maps) and an OfferCatalog of the 4 services. Service pages add Service (provider by @id), BreadcrumbList and FAQPage built from the same arrays that render the visible FAQs. Blog posts add BlogPosting and BreadcrumbList. Industry pages add BreadcrumbList. No AggregateRating or Review markup anywhere.
+- Sitemap lists all 22 routes with a fixed lastModified; robots allows everything except `/api/`. Every route is linked from the nav, footer or its hub page.
+- Footer: all services, site links, policies, all 15 cities, hours, WA L&I license RAINCCS762QG, Facebook / Instagram / Google Maps links. No street address.
+- Breadcrumbs (visible plus schema) on the 4 service pages, blog posts and industry pages. Service pages link to each other with descriptive anchors.
+- Copy: cut filler ("No call-center feel", "cleaner, faster", "hassle-free", "big-company hassle", "generic dispatch service", "feel heavy or corporate", etc.). Each service page states what, where, price or "text a photo for a price", and how to book in the first screen. New FAQs: what we take, how pricing works, same-day or next-day, do I need to be home, do you cut trees (small yes, large evergreens no), roof moss process.
+- Images: descriptive alt text; no image uses `priority` because the LCP element on every page is server-rendered text (hero copy is in the HTML, scroll scenes enhance after load).
+- Icons and app: `app/icon.png`, `app/apple-icon.png`, `app/manifest.ts` (navy theme `#07121F`). The 715 KB `public/favicon.png` is no longer referenced in the head.
+- Accessibility: links that said "Read article", "View page" or "Explore page" now have descriptive text or screen-reader text; decorative letter badges are hidden from screen readers. `lang="en"`, skip link and theme-color were already in place.
+- Client bundles: the estimator and scroll-scene engine are small (about 11 KB and 29 KB of source). The scene markup strings (largest about 72 KB, roof) are sent in the page payload; worth moving to static HTML later if page weight becomes a concern.
+
+### Owner to confirm (marked `[OWNER TO CONFIRM]` in code, nothing published)
+1. Do customers need to be home? The FAQ only says someone must let us in for inside jobs and that outdoor or curbside pickups can be discussed by text. Confirm whether unattended pickups are offered.
+2. Payment methods (card, cash, digital wallet, commercial invoicing), carried over from the original site.
+3. Roof moss: whether a moss treatment spray is part of the job. The page now lists only the verified steps (inspect, hand-remove moss, clean shingles, clear gutters).
+4. Contractor page says construction debris "starts around $350 per ton"; the price list in `lib/data.ts` says $335 per ton. Neither was changed.

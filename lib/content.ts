@@ -7,6 +7,10 @@ export type BlogSection = {
 export type BlogPost = {
   slug: string;
   title: string;
+  /** <title> tag, 60 characters max including the brand. */
+  seoTitle: string;
+  /** ISO date used for BlogPosting structured data. */
+  datePublished: string;
   description: string;
   excerpt: string;
   category: string;
@@ -28,6 +32,9 @@ export type ServiceCity = {
 export type IndustryPage = {
   slug: string;
   name: string;
+  /** <title> tag, 60 characters max including the brand. */
+  seoTitle: string;
+  h1: string;
   shortLabel: string;
   description: string;
   intro: string;
@@ -43,11 +50,13 @@ export type IndustryPage = {
 export const blogPosts: BlogPost[] = [
   {
     slug: "junk-removal-cost-seattle-eastside",
+    seoTitle: "How Much Does Junk Removal Cost? | Rain City Sanitation",
+    datePublished: "2026-04-28",
     title: "How Much Does Junk Removal Cost in Seattle and the Eastside?",
     description:
-      "A clear breakdown of what affects junk removal pricing across Seattle and Eastside cities, from item count to access and disposal type.",
+      "What junk removal costs in Seattle and the Eastside, what moves the price and how to get an accurate quote. Pickups start at $60. Text a photo for a price.",
     excerpt:
-      "Most customers want a straight answer on price. Here is the clean version of what actually moves the number up or down.",
+      "Most people want a straight answer on price. Pickups start at $60. Here is what moves the number up or down.",
     category: "Pricing",
     readTime: "5 min read",
     publishedOn: "April 28, 2026",
@@ -73,17 +82,19 @@ export const blogPosts: BlogPost[] = [
       {
         title: "How to get the fastest quote",
         paragraphs: [
-          "If you want the cleanest pricing conversation, text clear photos, include your ZIP code, and say whether the items are curbside, inside, or behind stairs or gates.",
-          "That gives the crew enough context to reply fast without the back-and-forth that makes national services feel frustrating.",
+          "For the quickest quote, text clear photos, include your ZIP code, and say whether the items are curbside, inside, or behind stairs or gates.",
+          "That gives us enough to reply with a price without a lot of back-and-forth. For a quick range first, try the instant estimate tool.",
         ],
       },
     ],
   },
   {
     slug: "what-affects-junk-removal-pricing",
-    title: "What Affects Junk Removal Pricing the Most?",
+    seoTitle: "What Affects Junk Removal Pricing? | Rain City Sanitation",
+    datePublished: "2026-04-28",
+    title: "What Affects Junk Removal Pricing in Seattle and the Eastside?",
     description:
-      "A simple guide to the biggest pricing factors in junk removal, including labor, access, volume, disposal type, and specialty items.",
+      "The biggest junk removal pricing factors: volume, labor, access, heavy materials and disposal type. Pickups start at $60. Text a photo for a quote.",
     excerpt:
       "Customers usually assume the item itself sets the price. In reality, access and labor often matter just as much.",
     category: "How-To",
@@ -117,9 +128,11 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-get-the-fastest-junk-removal-quote",
-    title: "How to Get the Fastest Junk Removal Quote",
+    seoTitle: "How to Get a Fast Junk Removal Quote | Rain City Sanitation",
+    datePublished: "2026-04-28",
+    title: "How to Get the Fastest Junk Removal Quote in Seattle and the Eastside",
     description:
-      "A simple step-by-step guide to getting a fast junk removal quote without wasting time on back-and-forth messages.",
+      "How to get a fast junk removal quote in Seattle and the Eastside: send photos, your ZIP code and access details. Text a photo and we reply with a price.",
     excerpt:
       "If you want a fast answer, there is a right way to send the request. A few details upfront makes quoting much faster.",
     category: "Tips",
@@ -153,9 +166,11 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "what-we-take-and-what-needs-approval",
-    title: "What We Take and What Needs Special Approval",
+    seoTitle: "Junk Removal: What Needs Approval | Rain City Sanitation",
+    datePublished: "2026-04-28",
+    title: "Junk Removal in Seattle: What We Take and What Needs Approval",
     description:
-      "A guide to common junk removal items, specialty pickups, and restricted materials that require approval before scheduling.",
+      "Which junk removal items we take in Seattle and the Eastside, which specialty pickups need approval first, and which materials we decline. Text to ask.",
     excerpt:
       "Most furniture, appliances, electronics, yard waste, and debris are straightforward. Some items need approval first.",
     category: "Guide",
@@ -196,10 +211,12 @@ export const blogPosts: BlogPost[] = [
 export const industryPages: IndustryPage[] = [
   {
     slug: "contractors",
+    seoTitle: "Contractor Debris Removal, Seattle | Rain City Sanitation",
+    h1: "Junk removal for contractors in Seattle and the Eastside",
     name: "Contractors",
     shortLabel: "Contractors",
     description:
-      "Fast contractor junk removal, light demo support, post-construction cleaning, and debris haul-away for remodels, punch lists, and jobsite resets across Seattle and the Eastside.",
+      "Contractor debris removal in Seattle and the Eastside: remodel waste, light demo haul-away and post-construction cleanup. Text jobsite photos for a quote.",
     intro:
       "Contractor jobs need reliable turnaround, simple communication, and pricing that makes sense without dragging out the cleanup side of the project. The best fit is when you need a crew that can help clear the mess, keep the site moving, and make the next phase easier.",
     valuePoints: [
@@ -218,6 +235,7 @@ export const industryPages: IndustryPage[] = [
       "Fixture, cabinet, and material haul-away",
     ],
     pricingGuidance: [
+      // [OWNER TO CONFIRM] This says $350 per ton; lib/data.ts itemPricing lists construction debris at $335 per ton. Prices were not changed.
       "Construction debris starts around $350 per ton depending on material and access",
       "Light demo and post-construction cleanup jobs are usually scoped by labor, material, and disposal mix",
       "Smaller mixed cleanup jobs can often be priced from photos before arrival",
@@ -229,16 +247,18 @@ export const industryPages: IndustryPage[] = [
       "Get a quick range and scheduling window",
       "We load, haul, and clear the space so the next trade can move in",
     ],
-    ctaTitle: "Need a faster contractor cleanup partner?",
+    ctaTitle: "Need a jobsite cleared?",
     ctaCopy:
-      "Text jobsite photos and the address, and we can usually quote the cleanup faster than a long call chain or generic dispatch service.",
+      "Text jobsite photos and the address. We reply with a quote range and a scheduling window.",
   },
   {
     slug: "real-estate-agents",
+    seoTitle: "Listing Cleanouts for Agents, Seattle | Rain City Sanitation",
+    h1: "Listing cleanouts for real estate agents in Seattle and the Eastside",
     name: "Real Estate Agents",
     shortLabel: "Real Estate",
     description:
-      "Responsive cleanup support for real estate agents who need listings cleared, garages cleaned out, and properties market-ready fast.",
+      "Listing cleanouts for real estate agents in Seattle and the Eastside: furniture, garage clutter and move-out junk, plus pressure washing. Text a photo.",
     intro:
       "Agents often need a fast cleanup partner that helps listings show better without turning a simple prep job into a slow scheduling project. The real value is getting a property looking cleaner, more open, and more market-ready with fewer vendors to juggle.",
     valuePoints: [
@@ -246,7 +266,7 @@ export const industryPages: IndustryPage[] = [
       "Reliable communication and scheduling that makes coordination easy for agents, sellers, and vendors",
       "Clean, efficient removal of unwanted furniture, garage clutter, storage overflow, and move-out debris",
       "Curb appeal support through exterior cleanup, landscape refresh coordination, and pressure washing services",
-      "Quick, hassle-free estimates from photos and property information - reducing delays and keeping projects moving",
+      "Quick estimates from photos and property details",
     ],
     commonJobs: [
       "Listing preparation cleanouts and fast-turn property resets",
@@ -270,21 +290,23 @@ export const industryPages: IndustryPage[] = [
     ],
     ctaTitle: "Need a property cleaned up before it hits the market?",
     ctaCopy:
-      "Send a few photos, the address, and your timing. We can help agents move faster on listing prep without a complicated booking experience.",
+      "Send a few photos, the address and your timing. We reply with a price and a pickup window.",
   },
   {
     slug: "retail-companies",
+    seoTitle: "Junk Removal for Retail Stores | Rain City Sanitation",
+    h1: "Junk removal for retail stores in Seattle and the Eastside",
     name: "Retail Companies",
     shortLabel: "Retail",
     description:
-      "Junk removal support for retail stores, backrooms, fixture swaps, overstock cleanup, and haul-away jobs that need to stay fast and simple.",
+      "Junk removal for retail stores in Seattle and the Eastside: fixtures, displays, shelving, backroom overflow and reset debris. Text photos for a quote.",
     intro:
       "Retail teams need speed, clear pricing, and a crew that understands how to work around operating stores, storage areas, and changing fixtures.",
     valuePoints: [
       "Fast response for store cleanouts and fixture haul-away",
       "Good fit for backroom overflow, packaging, shelving, and mixed retail junk",
       "Easy coordination for single-store or repeat service needs",
-      "Local crews instead of remote call-center scheduling",
+      "You text or call the crew directly",
       "Helpful for post-reset, light teardown, and reopen-ready cleanup support",
     ],
     commonJobs: [
@@ -307,14 +329,16 @@ export const industryPages: IndustryPage[] = [
     ],
     ctaTitle: "Need faster retail haul-away support?",
     ctaCopy:
-      "Send store photos or a quick summary of what needs to go, and we can help line up a fast retail pickup without the big-company hassle.",
+      "Send store photos or a quick list of what needs to go, and we will line up a pickup window.",
   },
   {
     slug: "property-management",
+    seoTitle: "Property Management Junk Removal | Rain City Sanitation",
+    h1: "Junk removal for property managers in Seattle and the Eastside",
     name: "Property Management",
     shortLabel: "Property Mgmt",
     description:
-      "Property management junk removal for turnovers, common area cleanups, storage overflows, and bulky haul-away across Seattle and the Eastside.",
+      "Junk removal for property managers in Seattle and the Eastside: unit turnovers, common areas, storage overflow and abandoned junk. Text photos for a quote.",
     intro:
       "Property managers need fast turn support, reliable communication, and crews that understand access, tenant timing, and building logistics.",
     valuePoints: [
@@ -344,21 +368,23 @@ export const industryPages: IndustryPage[] = [
     ],
     ctaTitle: "Need a cleaner turnover process?",
     ctaCopy:
-      "We can help with fast haul-away for properties that need to reset quickly, without making the cleanup side harder than it should be.",
+      "Text photos, the address and access details. We reply with a price and a pickup window.",
   },
   {
     slug: "municipalities-government",
+    seoTitle: "Municipal Junk Removal, Seattle | Rain City Sanitation",
+    h1: "Junk removal for municipalities and public agencies in Seattle and the Eastside",
     name: "Municipalities & Government",
     shortLabel: "Municipal",
     description:
-      "Reliable municipal and government-related junk removal support for cleanup, bulky haul-away, and special project assistance where local response matters.",
+      "Junk removal for municipalities and public agencies in Seattle and the Eastside: bulky haul-away, facility cleanups and mixed debris. Text us photos.",
     intro:
       "Public-facing and civic jobs often need reliability, professionalism, and clear communication, especially when access, timing, or site conditions are sensitive.",
     valuePoints: [
       "Professional local crews with simple communication",
       "Helpful for bulky material, cleanup support, and time-sensitive haul-away",
       "Clear scope conversations before scheduling",
-      "Good fit for projects that need speed without confusion",
+      "Clear scope and pricing before the crew arrives",
       "Useful for straightforward civic cleanup support where a local response matters",
     ],
     commonJobs: [
@@ -381,18 +407,18 @@ export const industryPages: IndustryPage[] = [
     ],
     ctaTitle: "Need dependable local cleanup support?",
     ctaCopy:
-      "If the project fits our scope, we can help with responsive haul-away and straightforward coordination without adding extra friction.",
+      "Share the scope, photos and access details. If it fits what we do, we reply with a price range and a schedule.",
   },
 ];
 export const resourceLinks = [
   {
     href: "/blog",
     title: "Junk Removal Tips",
-    copy: "Helpful articles about pricing, prep, and how to make pickup day easier.",
+    copy: "Articles on junk removal pricing, prep and how to get a fast quote.",
   },
   {
     href: "/business-services",
     title: "Business Services",
-    copy: "Targeted service pages for contractors, retail, real estate, property management, and public-sector cleanup support.",
+    copy: "Commercial junk removal for contractors, retail, real estate, property management and public agencies.",
   },
 ];

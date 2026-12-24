@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CtaGroup } from "@/components/cta-group";
 import { PageHero } from "@/components/page-hero";
 import { industryPages } from "@/lib/content";
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: IndustryPageProps): Promise<M
   }
 
   return pageMetadata({
-    title: `${industry.name} | Rain City Sanitation`,
+    title: industry.seoTitle,
     description: industry.description,
     path: `/business-services/${industry.slug}`,
   });
@@ -41,7 +42,13 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
 
   return (
     <>
-      <PageHero eyebrow="Business Services" title={industry.name} copy={industry.description} />
+      <Breadcrumbs
+        crumbs={[
+          { name: "Business Services", path: "/business-services" },
+          { name: industry.name, path: `/business-services/${industry.slug}` },
+        ]}
+      />
+      <PageHero eyebrow={industry.name} title={industry.h1} copy={industry.description} />
 
       <section className="section-space">
         <div className="container-shell grid gap-10 lg:grid-cols-[0.68fr_0.32fr]">
@@ -112,7 +119,7 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
 
             {industry.priorClients.length > 0 ? (
               <section className="surface-card p-6">
-                <h2 className="text-xl font-extrabold text-ink">Relevant prior clients</h2>
+                <h2 className="text-xl font-extrabold text-ink">Previous clients</h2>
                 <div className="mt-4 flex flex-wrap gap-3">
                   {industry.priorClients.map((client) => (
                     <span
@@ -135,7 +142,7 @@ export default async function IndustryDetailPage({ params }: IndustryPageProps) 
             </section>
 
             <section className="surface-card p-6">
-              <h2 className="text-xl font-extrabold text-ink">Explore more industries</h2>
+              <h2 className="text-xl font-extrabold text-ink">Other business services</h2>
               <div className="mt-4 space-y-3">
                 {peerPages.map((item) => (
                   <Link

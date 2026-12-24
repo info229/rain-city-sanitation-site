@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CtaGroup } from "@/components/cta-group";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { JsonLd } from "@/components/json-ld";
@@ -10,16 +11,17 @@ import { SectionHeading } from "@/components/section-heading";
 import { WorkEvidence } from "@/components/work-evidence";
 import { company } from "@/lib/data";
 import { faqSchema, serviceSchema } from "@/lib/schema";
-import { pageMetadata } from "@/lib/seo";
+import { ogImages, pageMetadata } from "@/lib/seo";
 
 const path = "/pressure-washing";
 const description =
-  "Driveways, patios, decks, siding and fences cleaned by a local Kirkland crew. Text a photo for a free quote.";
+  "Pressure washing in Kirkland, Seattle and the Eastside for driveways, decks, siding, fences and commercial sites. Text a photo for a fast quote.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Pressure Washing in Kirkland, Bellevue and Seattle | Rain City Sanitation",
+  title: "Pressure Washing Kirkland & Seattle | Rain City Sanitation",
   description,
   path,
+  ogImage: ogImages.pressure,
 });
 
 const surfaces: { label: string; href?: string }[] = [
@@ -33,15 +35,30 @@ const surfaces: { label: string; href?: string }[] = [
 
 const pairsWith = [
   { label: "Roof moss removal", href: "/roof-moss-removal" },
-  { label: "Storm and yard debris cleanup", href: "/storm-debris-yard-waste-removal" },
-  { label: "Junk removal before a sale (real estate)", href: "/business-services/real-estate-agents" },
-  { label: "Junk removal for move-outs (property management)", href: "/business-services/property-management" },
+  { label: "Storm debris and yard waste removal", href: "/storm-debris-yard-waste-removal" },
+  { label: "Junk removal for furniture, appliances and cleanouts", href: "/junk-removal" },
+  { label: "Listing-prep cleanup for real estate agents", href: "/business-services/real-estate-agents" },
 ];
 
 const faqs = [
   {
+    question: "What do you pressure wash?",
+    answer:
+      "Driveways, walkways, patios, decks, siding and fences for homes, plus sidewalks and storefronts for businesses.",
+  },
+  {
     question: "How do I get a price?",
-    answer: "Text a photo and the rough size of the area.",
+    answer: "Text a photo and the rough size of the area. We reply with a price before any work is booked.",
+  },
+  {
+    question: "Do you do commercial pressure washing?",
+    answer:
+      "Yes. We wash sidewalks and storefronts for businesses. Text photos and the address for a quote.",
+  },
+  {
+    question: "Where do you offer pressure washing?",
+    answer:
+      "Kirkland, Seattle, Bellevue, Redmond and the rest of King County and south Snohomish County. Text your address with the photo and we'll confirm.",
   },
 ];
 
@@ -64,13 +81,15 @@ export default function PressureWashingPage() {
         })}
       />
       <JsonLd data={faqSchema(faqs)} />
+      <Breadcrumbs crumbs={[{ name: "Pressure Washing", path }]} />
 
       <ScrollScene name="wash" />
 
       <PageHero
         eyebrow="Pressure Washing"
-        title="Pressure Washing for Driveways, Decks, Siding and Fences"
-        copy="Moss, algae and grime make concrete slick and dark through the Northwest winter. We wash it back to clean."
+        titleAs="h2"
+        title="Pressure washing for driveways, decks, siding and fences"
+        copy="Moss, algae and grime make concrete slick and dark through the Northwest winter. We wash it back to clean, for homes and businesses. Text a photo of the area for a price."
         ctaProps={ctaProps}
       />
 
@@ -106,7 +125,7 @@ export default function PressureWashingPage() {
             <div className="relative h-96 sm:h-[28rem]">
               <Image
                 src="/gallery-clean-finish.jpg"
-                alt="Driveway partly pressure washed, showing the cleaned concrete next to the section still to be washed"
+                alt="Home driveway partly pressure washed, showing the cleaned concrete next to the section still to be washed"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 40vw"

@@ -10,12 +10,12 @@ const outdoorServices = [
   {
     href: "/roof-moss-removal",
     title: "Roof Moss Removal",
-    copy: "Moss brushed off by hand, roof treated and cleared, and the debris hauled away.",
+    copy: "Roof inspected, moss removed by hand, shingles cleaned and gutters cleared.",
   },
   {
     href: "/pressure-washing",
     title: "Pressure Washing",
-    copy: "Driveways, walkways, patios, decks, siding, fences and commercial sidewalks.",
+    copy: "Driveways, walkways, patios, decks, siding, fences and commercial properties.",
   },
 ];
 
@@ -45,7 +45,9 @@ export function MoreServices({
             >
               <h3 className="text-xl font-bold text-ink">{service.title}</h3>
               <p className="mt-3 text-sm leading-7 text-muted">{service.copy}</p>
-              <p className="mt-5 text-sm font-bold text-brand-dark">Explore page</p>
+              <p className="mt-5 text-sm font-bold text-brand-dark" aria-hidden="true">
+                See details
+              </p>
             </Link>
           ))}
         </div>

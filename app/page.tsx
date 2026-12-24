@@ -20,23 +20,23 @@ import { pageMetadata } from "@/lib/seo";
 import { baPairs } from "@/lib/work";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Junk Removal Seattle & Eastside, Same-Day Pickup | Rain City Sanitation",
+  title: "Junk Removal, Moss & Pressure Washing | Rain City Sanitation",
   description:
-    "Local junk removal in Seattle, Kirkland, Bellevue and Redmond. Pickups start at $60. Text a photo for a fast quote. Furniture, appliances, yard waste, cleanouts. Evenings and weekends available.",
+    "Junk removal, roof moss removal and pressure washing in Kirkland, Seattle and the Eastside. Pickups start at $60. Text a photo for a fast quote today.",
   path: "/",
 });
 
 const segments = [
   {
     href: "/junk-removal",
-    title: "Junk removal & yard cleanup",
-    copy: "Junk, cleanouts, storm debris.",
+    title: "Junk removal",
+    copy: "Furniture, appliances, cleanouts, debris.",
     art: junkArt,
   },
   {
     href: "/roof-moss-removal",
-    title: "Roof & moss cleaning",
-    copy: "Moss off. Gutters clear.",
+    title: "Roof moss removal",
+    copy: "Moss off by hand. Gutters cleared.",
     art: roofArt,
   },
   {
@@ -48,8 +48,8 @@ const segments = [
 ];
 
 const moreLinks = [
-  { href: "/storm-debris-yard-waste-removal", label: "Storm debris & yard waste" },
-  { href: "/instant-quote", label: "Instant quote" },
+  { href: "/storm-debris-yard-waste-removal", label: "Storm debris & yard waste removal" },
+  { href: "/instant-quote", label: "Junk removal cost estimate" },
   { href: "/what-we-take", label: "What we take" },
   { href: "/business-services", label: "Business services" },
   { href: "/blog", label: "Junk tips blog" },
@@ -64,12 +64,15 @@ export default function HomePage() {
       <section className="hero glow" aria-labelledby="h1">
         <div className="wrap hero-grid">
           <div>
-            <span className="eyebrow">Kirkland · Greater Seattle &amp; the Eastside</span>
-            <h1 id="h1">
-              Text a photo. <em>Get a price.</em> Get it gone.
+            <h1 id="h1" className="eyebrow">
+              Junk removal, roof moss &amp; pressure washing in Kirkland &amp; Seattle
             </h1>
+            <p className="hero-title">
+              Text a photo. <em>Get a price.</em> Get it gone.
+            </p>
             <p className="lede">
-              Junk removal, roof moss and pressure washing. Pickups start at <strong>$60</strong>.
+              Serving King County and south Snohomish County, every day 8 AM to 9 PM. Junk pickups start at{" "}
+              <strong>$60</strong>.
             </p>
             <div className="ctas">
               <a className="btn btn-sky btn-lg" href={company.textHref}>
@@ -187,7 +190,7 @@ export default function HomePage() {
                   <h3>{seg.title}</h3>
                   <p>{seg.copy}</p>
                   <span className="go">
-                    See how it works <ArrowRightIcon />
+                    See {seg.title.toLowerCase()} <ArrowRightIcon />
                   </span>
                 </div>
               </Link>
@@ -195,7 +198,15 @@ export default function HomePage() {
           </div>
           <p className="also">
             <b>Also:</b> furniture, appliances, hot tubs, garage &amp; estate cleanouts, construction
-            debris, light demolition, downed tree cleanup.
+            debris and light demolition (
+            <Link className="prose-link" href="/what-we-take">
+              see what we take
+            </Link>
+            ), plus yard waste and{" "}
+            <Link className="prose-link" href="/storm-debris-yard-waste-removal">
+              downed tree cleanup
+            </Link>
+            .
           </p>
           <nav className="links-row" aria-label="More ways to get started">
             {moreLinks.map((link) => (

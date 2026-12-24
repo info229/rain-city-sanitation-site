@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CtaGroup } from "@/components/cta-group";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { JsonLd } from "@/components/json-ld";
@@ -13,18 +14,20 @@ import { pageMetadata } from "@/lib/seo";
 
 const path = "/roof-moss-removal";
 const description =
-  "Moss brushed off by hand, roof treated and cleared, debris hauled away. Kirkland-based crew serving the Eastside and Seattle. Text a photo of your roof for a free quote.";
+  "Roof moss removal and roof cleaning in Seattle and the Eastside. We inspect, hand-remove moss, clean shingles and clear gutters. Text a photo for a quote.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Roof Moss Removal & Roof Cleaning in Kirkland and the Eastside | Rain City Sanitation",
+  title: "Roof Moss Removal Seattle & Eastside | Rain City Sanitation",
   description,
   path,
 });
 
+// The four verified steps of the roof job (same as the scroll scene above).
 const steps = [
-  { title: "Hand brushing.", copy: "We brush the moss off by hand instead of blasting the shingles." },
-  { title: "Treatment spray.", copy: "We spray the roof to treat what's left." },
-  { title: "Blow-off and cleanup.", copy: "We clear the roof with a leaf blower and haul away the debris." },
+  { title: "Inspect.", copy: "We check the roof, valleys and gutters before any work starts." },
+  { title: "Hand-remove moss.", copy: "Moss comes off by hand, row by row, instead of blasting the shingles." },
+  { title: "Clean shingles.", copy: "Leftover moss and grime are cleaned off the shingles." },
+  { title: "Clear gutters.", copy: "Gutters are cleared and the moss and debris are hauled away." },
 ];
 
 const whyPoints = [
@@ -36,8 +39,21 @@ const whyPoints = [
 
 const faqs = [
   {
+    question: "What does roof moss removal include?",
+    answer:
+      "We inspect the roof, remove the moss by hand, clean the shingles and clear the gutters. The moss and debris are hauled away when we're done.",
+  },
+  {
     question: "How do I get a price?",
-    answer: "Text a photo of your roof and your address.",
+    answer: "Text a photo of your roof and your address. We reply with a price before any work is booked.",
+  },
+  // [OWNER TO CONFIRM] The old copy mentioned a "treatment spray" and a leaf-blower clean-off. Those
+  // were removed because the verified process is inspect, hand-remove moss, clean shingles, clear
+  // gutters. If a moss treatment is applied, add it back here and in the steps above.
+  {
+    question: "Where do you do roof moss removal?",
+    answer:
+      "Kirkland, Seattle, Bellevue, Redmond and the rest of King County and south Snohomish County. Text your address with the photo and we'll confirm.",
   },
 ];
 
@@ -53,20 +69,22 @@ export default function RoofMossRemovalPage() {
     <>
       <JsonLd
         data={serviceSchema({
-          name: "Roof Moss Removal & Roof Cleaning",
+          name: "Roof Moss Removal",
           serviceType: "Roof moss removal",
           description,
           path,
         })}
       />
       <JsonLd data={faqSchema(faqs)} />
+      <Breadcrumbs crumbs={[{ name: "Roof Moss Removal", path }]} />
 
       <ScrollScene name="roof" />
 
       <PageHero
         eyebrow="Roof Moss Removal"
-        title="Roof Moss Removal in Kirkland, Bellevue and Seattle"
-        copy="Western Washington's wet winters grow moss fast, and moss holds water against your shingles. Rain City Sanitation removes it by hand and clears the roof, and you stay safely on the ground."
+        titleAs="h2"
+        title="Roof moss removal and roof cleaning in Kirkland, Bellevue and Seattle"
+        copy="Western Washington's wet winters grow moss fast, and moss holds water against your shingles. We remove it by hand, clean the shingles and clear the gutters while you stay on the ground. Text a photo of your roof for a price."
         ctaProps={ctaProps}
       />
 
@@ -81,7 +99,7 @@ export default function RoofMossRemovalPage() {
       <section className="section-space bg-white">
         <div className="container-shell">
           <SectionHeading eyebrow="Our Process" title="How we clean a roof" />
-          <ol className="mt-10 grid gap-6 md:grid-cols-3">
+          <ol className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, index) => (
               <li key={step.title} className="surface-card p-6">
                 <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-dark">0{index + 1}</p>
@@ -124,6 +142,11 @@ export default function RoofMossRemovalPage() {
                   Storm debris and yard waste removal
                 </Link>
               </li>
+              <li>
+                <Link href="/junk-removal" className="text-brand-dark underline-offset-4 hover:underline">
+                  Junk removal for furniture, appliances and cleanouts
+                </Link>
+              </li>
             </ul>
           </article>
         </div>
@@ -132,7 +155,7 @@ export default function RoofMossRemovalPage() {
       <section className="section-space bg-white">
         <div className="container-shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
-            <SectionHeading eyebrow="FAQ" title="Roof cleaning questions" />
+            <SectionHeading eyebrow="FAQ" title="Roof moss removal questions" />
             <div className="mt-8">
               <CtaGroup {...ctaProps} />
             </div>

@@ -6,7 +6,7 @@ import { company } from "@/lib/data";
 export const metadata: Metadata = pageMetadata({
   title: "Accessibility | Rain City Sanitation",
   description:
-    "Read Rain City Sanitation's accessibility commitment and how to contact the business if you need help using the website.",
+    "Our accessibility commitment for the Rain City Sanitation website, and how to reach us by text, phone or email if anything on the site is hard to use.",
   path: "/accessibility",
 });
 

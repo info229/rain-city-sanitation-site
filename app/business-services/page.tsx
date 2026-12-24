@@ -8,9 +8,9 @@ import { industryPages } from "@/lib/content";
 import { companyProof } from "@/lib/data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Business Services | Rain City Sanitation",
+  title: "Commercial Junk Removal, Seattle | Rain City Sanitation",
   description:
-    "Business junk removal support for contractors, retail companies, real estate agents, property managers, and municipalities across Seattle and the Eastside.",
+    "Commercial junk removal in Seattle and the Eastside for contractors, retail stores, real estate agents, property managers and public agencies. Text photos.",
   path: "/business-services",
 });
 
@@ -19,16 +19,16 @@ export default function BusinessServicesPage() {
     <>
       <PageHero
         eyebrow="Business Services"
-        title="Targeted haul-away pages for the clients who need speed and clarity"
-        copy="Built for contractors, real estate agents, retail companies, property managers, and municipalities that need a cleaner, faster junk removal partner."
+        title="Commercial junk removal in Seattle and the Eastside"
+        copy="Jobsite debris, store fixtures, listing cleanouts, unit turnovers and public-site cleanups. Text photos and the address and we reply with a quote range and a pickup window."
       />
 
       <section className="section-space">
         <div className="container-shell">
           <SectionHeading
             eyebrow="Who We Help"
-            title="Simple pages built around real job types"
-            copy="Instead of listing everything on one page, these industry pages break down how we help, what we commonly remove, what pricing usually depends on, and why local service matters."
+            title="Who we work with"
+            copy="Each page covers the jobs we usually do for that type of client and what the price depends on."
           />
 
           <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -41,7 +41,7 @@ export default function BusinessServicesPage() {
                 <p className="mt-4 text-sm leading-7 text-muted">{industry.description}</p>
                 <div className="mt-6">
                   <Link href={`/business-services/${industry.slug}`} className="cta-secondary">
-                    View page
+                    {industry.shortLabel} services<span className="sr-only">: {industry.name}</span>
                   </Link>
                 </div>
               </article>
@@ -55,8 +55,8 @@ export default function BusinessServicesPage() {
           <div>
             <SectionHeading
               eyebrow="Pricing Approach"
-              title="Competitive, simple, and easy to gauge"
-              copy="Most business and commercial jobs are quoted by item mix, volume, access, and labor conditions. The goal is not to overwhelm people with line items. The goal is to make the pricing feel clear and fair fast."
+              title="How commercial jobs are priced"
+              copy="Most commercial jobs are quoted by item mix, volume, access and labor. Photos let us give you a range before we arrive."
             />
           </div>
 
@@ -75,7 +75,7 @@ export default function BusinessServicesPage() {
               {
                 title: "Special situations",
                 copy:
-                  "Special handling, heavy debris, teardown work, and unusual access are still priced clearly, just with a little more context before final confirmation.",
+                  "Special handling, heavy debris, teardown work and unusual access need a few more details before we confirm the price.",
               },
             ].map((item) => (
               <article key={item.title} className="surface-card p-6">
@@ -91,9 +91,9 @@ export default function BusinessServicesPage() {
         <div className="container-shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
             <SectionHeading
-              eyebrow="Recognizable Proof"
-              title="Previous clients help the page feel real"
-              copy="A clean industry page converts better when it shows recognizable experience, simple communication, and the ability to move quickly when cleanup is blocking the next step."
+              eyebrow="Past Work"
+              title="Businesses we have worked with"
+              copy="A few of the companies we have hauled for."
             />
           </div>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -111,10 +111,10 @@ export default function BusinessServicesPage() {
 
       <section className="section-space bg-white">
         <div className="container-shell surface-card p-8 sm:p-10">
-          <h2 className="text-3xl font-extrabold text-ink">Need a faster commercial quote?</h2>
+          <h2 className="text-3xl font-extrabold text-ink">Get a commercial quote</h2>
           <p className="mt-4 max-w-3xl text-base leading-8 text-muted">
-            Send photos, the address, and a quick note about what needs to go. We can usually give
-            a clean quote range without making the process feel heavy or corporate.
+            Send photos, the address, and a quick note about what needs to go. We reply with a quote range
+            and a pickup window.
           </p>
           <div className="mt-8">
             <CtaGroup includeEstimate />

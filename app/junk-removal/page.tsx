@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CtaGroup } from "@/components/cta-group";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { JsonLd } from "@/components/json-ld";
+import { MoreServices } from "@/components/more-services";
 import { PageHero } from "@/components/page-hero";
 import { ScrollScene } from "@/components/scenes/scroll-scene";
 import { SectionHeading } from "@/components/section-heading";
@@ -15,20 +17,15 @@ import { baPairs, jobPhotos } from "@/lib/work";
 
 const path = "/junk-removal";
 const description =
-  "Junk removal and yard cleanup in Kirkland, Seattle and the Eastside. Pickups start at $60. Text a photo for a price. Furniture, appliances, cleanouts, storm debris and yard waste.";
+  "Junk removal in Seattle, Kirkland, Bellevue and the Eastside. Furniture, appliances, hot tubs, cleanouts. Pickups start at $60. Text a photo for a quote.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Junk Removal & Yard Cleanup in Kirkland, Seattle and the Eastside | Rain City Sanitation",
+  title: "Junk Removal in Seattle & Eastside | Rain City Sanitation",
   description,
   path,
 });
 
-const realJobs = [
-  { src: "/img/rcs-storm-branches-trailer-800.webp", caption: "Mossy storm branches, loaded", alt: "Trailer loaded with mossy storm branches" },
-  { src: "/img/rcs-storm-logs-trailer-800.webp", caption: "Cut logs, hauled", alt: "Trailer loaded with cut logs from a storm cleanup" },
-  { src: "/img/rcs-yard-brush-pile-800.webp", caption: "Brush pile, before pickup", alt: "Yard brush pile waiting for pickup" },
-  { src: "/img/rcs-yard-leaves-trailer-800.webp", caption: "Yard leaves, hauled", alt: "Trailer loaded with yard leaves" },
-];
+const realJobs = [jobPhotos.stormBranches, jobPhotos.stormLogs, jobPhotos.brushPile, jobPhotos.yardLeaves];
 
 const ctaProps = {
   textFirst: true,
@@ -42,13 +39,14 @@ export default function JunkRemovalPage() {
     <>
       <JsonLd
         data={serviceSchema({
-          name: "Junk Removal & Yard Cleanup",
+          name: "Junk Removal",
           serviceType: "Junk removal",
           description,
           path,
         })}
       />
       <JsonLd data={faqSchema(faqs)} />
+      <Breadcrumbs crumbs={[{ name: "Junk Removal", path }]} />
 
       <ScrollScene name="junk">
         <div className="wrap real">
@@ -62,27 +60,35 @@ export default function JunkRemovalPage() {
               </figure>
             ))}
           </div>
+          <p className="mt-6 text-muted">
+            Branches, brush or a tree already on the ground? See{" "}
+            <Link className="prose-link" href="/storm-debris-yard-waste-removal">
+              storm debris and yard waste removal
+            </Link>
+            .
+          </p>
         </div>
       </ScrollScene>
 
       <PageHero
         eyebrow="Junk Removal"
-        title="Junk Removal in Seattle and the Eastside"
-        copy="Furniture, appliances, garage and estate cleanouts, construction debris, yard waste and storm cleanup. Text a photo and we'll reply with a price. We do the lifting, loading and haul-away. Pickups start at $60."
+        titleAs="h2"
+        title="Junk removal across King County and south Snohomish County"
+        copy="Furniture, appliances, hot tubs, mattresses, garage and estate cleanouts, construction debris and light demolition. Text a photo and we reply with a price. We do the lifting, loading and haul-away. Pickups start at $60."
         ctaProps={ctaProps}
       >
         <ul className="links-row">
           <li className="list-none">
-            <Link href="/what-we-take">What we take</Link>
+            <Link href="/what-we-take">What our junk removal crew takes</Link>
           </li>
           <li className="list-none">
-            <Link href="/instant-quote">Instant quote</Link>
+            <Link href="/instant-quote">Junk removal cost estimate</Link>
           </li>
           <li className="list-none">
-            <Link href="/storm-debris-yard-waste-removal">Storm debris &amp; yard waste</Link>
+            <Link href="/business-services">Commercial junk removal</Link>
           </li>
           <li className="list-none">
-            <Link href="/areas-we-serve">Areas we serve</Link>
+            <Link href="/areas-we-serve">Cities we serve</Link>
           </li>
         </ul>
       </PageHero>
@@ -105,6 +111,8 @@ export default function JunkRemovalPage() {
           <FaqAccordion items={faqs} />
         </div>
       </section>
+
+      <MoreServices title="More from the same local crew" />
     </>
   );
 }

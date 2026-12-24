@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CtaGroup } from "@/components/cta-group";
+import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { blogPosts } from "@/lib/content";
+import { blogPostingSchema } from "@/lib/schema";
 
 type BlogPostPageProps = {
   params: Promise<{ slug: string }>;
@@ -23,9 +26,10 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   }
 
   return pageMetadata({
-    title: `${post.title} | Rain City Sanitation`,
+    title: post.seoTitle,
     description: post.description,
     path: `/blog/${post.slug}`,
+    ogType: "article",
   });
 }
 
@@ -39,13 +43,27 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   return (
     <>
+      <JsonLd
+        data={blogPostingSchema({
+          title: post.title,
+          description: post.description,
+          path: `/blog/${post.slug}`,
+          datePublished: post.datePublished,
+        })}
+      />
+      <Breadcrumbs
+        crumbs={[
+          { name: "Blog", path: "/blog" },
+          { name: post.title, path: `/blog/${post.slug}` },
+        ]}
+      />
       <PageHero eyebrow={post.category} title={post.title} copy={post.description} />
 
       <section className="section-space">
         <div className="container-shell grid gap-10 lg:grid-cols-[0.78fr_0.22fr]">
           <article className="surface-card p-7 sm:p-10">
             <div className="flex flex-wrap gap-3 text-xs font-bold uppercase tracking-[0.16em] text-brand-dark">
-              <span>{post.publishedOn}</span>
+              <time dateTime={post.datePublished}>{post.publishedOn}</time>
               <span className="text-muted">{post.readTime}</span>
             </div>
             <p className="mt-5 text-base leading-8 text-muted">{post.excerpt}</p>
@@ -95,7 +113,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <div className="surface-card p-6">
               <h2 className="text-lg font-extrabold text-ink">Need a quote instead?</h2>
               <p className="mt-3 text-sm leading-7 text-muted">
-                If you already know what needs to go, skip the reading and get a fast estimate or text photos for confirmation.
+                Know what needs to go? Get an instant estimate, or text a photo and we reply with a price. Pickups start at $60.
               </p>
               <div className="mt-5">
                 <CtaGroup includeEstimate />

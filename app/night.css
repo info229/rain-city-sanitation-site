@@ -79,8 +79,8 @@ ul{margin:0;padding:0}
 .hero{position:relative;padding-block:clamp(40px,7vw,96px) clamp(56px,8vw,110px);overflow:hidden}
 .hero-grid{display:grid;gap:44px;align-items:center}
 @media (min-width:980px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:56px}}
-.hero h1{font-size:clamp(40px,7.2vw,76px);letter-spacing:-.045em;line-height:.98;margin-block:16px 18px}
-.hero h1 em{font-style:normal;background:linear-gradient(90deg,#52C9FF,#18AEE9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .hero-title{font-weight:700;text-wrap:balance;font-size:clamp(40px,7.2vw,76px);letter-spacing:-.045em;line-height:.98;margin-block:16px 18px}
+.hero .hero-title em{font-style:normal;background:linear-gradient(90deg,#52C9FF,#18AEE9);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .hero .ctas .btn{flex:1 1 180px}
 @media (min-width:600px){.hero .ctas .btn{flex:0 0 auto}}
@@ -308,7 +308,7 @@ ul{margin:0;padding:0}
 .rslot:last-child{height:115svh}
 .card{pointer-events:auto;width:100%;max-width:440px;margin-inline:auto;padding:18px 20px 20px;border-radius:10px;background:rgba(11,26,46,.9);border:1px solid rgba(213,225,234,.18);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 30px 60px -30px rgba(0,0,0,.8);transition:opacity .35s ease,transform .35s ease;opacity:.45;transform:translateY(8px)}
 .rslot.on .card{opacity:1;transform:none}
-.card h2{font-size:26px;letter-spacing:-.03em;margin:10px 0 8px}
+.card h2,.card h3{font-size:26px;letter-spacing:-.03em;margin:10px 0 8px}
 .card p{color:var(--muted);font-size:15.5px}
 .intro-card h1,.intro-card .intro-h{font-size:clamp(36px,9vw,64px);letter-spacing:-.045em;line-height:.98;margin:12px 0 10px}
 .intro-card{opacity:1;transform:none}
@@ -486,7 +486,7 @@ ul{margin:0;padding:0}
 /* ---------- Round 3 feedback ---------- */
 /* Scene text cards: lighter glass so more of the scene shows through; text keeps AA via shadow + lighter body copy */
 .scrolly .card{background:rgba(10,27,50,.55);backdrop-filter:blur(10px) saturate(1.15);-webkit-backdrop-filter:blur(10px) saturate(1.15);border:1px solid rgba(213,225,234,.16);box-shadow:0 24px 48px -28px rgba(0,0,0,.7)}
-.scrolly .card h2,.scrolly .card .intro-h,.scrolly .card p,.scrolly .card .eyebrow{text-shadow:0 1px 2px rgba(4,12,22,.85),0 0 14px rgba(4,12,22,.55)}
+.scrolly .card h2,.scrolly .card h3,.scrolly .card .intro-h,.scrolly .card p,.scrolly .card .eyebrow{text-shadow:0 1px 2px rgba(4,12,22,.85),0 0 14px rgba(4,12,22,.55)}
 .scrolly .card p{color:#D6E3EF}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.scrolly .card{background:rgba(10,27,50,.82)}}
 
@@ -550,3 +550,17 @@ ul{margin:0;padding:0}
 .q-total .ctas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .q-h{font-size:18px;margin:28px 0 12px}
 .q-h:first-child{margin-top:0}
+
+/* Round 4 SEO pass */
+/* Eyebrow-style H1: carries the page's primary keyword and location without changing the approved layout. */
+h1.eyebrow,.intro-card h1.eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;line-height:1.4;text-transform:uppercase;margin:0;color:var(--accent);text-wrap:wrap}
+.hero h1.eyebrow{margin:0}
+.intro-card .intro-p a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.crumbs{border-bottom:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.crumbs ol{display:flex;flex-wrap:wrap;gap:4px 0;list-style:none;padding-block:10px;margin-block:0}
+.crumbs li{display:flex;align-items:center}
+.crumbs li+li::before{content:"/";margin-inline:8px;color:var(--faint)}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover,.crumbs a:focus-visible{color:var(--text);text-decoration:underline}
+.crumbs [aria-current]{color:var(--text)}
+.ftr .ftr-social{display:flex;flex-wrap:wrap;gap:6px 16px}

@@ -19,14 +19,13 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Rain City Sanitation | Fast Seattle Junk Removal",
+    default: "Junk Removal, Moss & Pressure Washing | Rain City Sanitation",
     template: "%s | Rain City Sanitation",
   },
   description:
-    "Fast, affordable junk removal across Greater Seattle and the Eastside. Text a photo, get a clear quote, and book same-day or next-day haul-away.",
-  icons: {
-    icon: "/favicon.png",
-  },
+    "Junk removal, roof moss removal and pressure washing in Kirkland, Seattle and the Eastside. Pickups start at $60. Text a photo for a fast quote today.",
+  // Favicon and Apple touch icon come from app/icon.png and app/apple-icon.png; the manifest from app/manifest.ts.
+  applicationName: company.name,
   openGraph: {
     type: "website",
     locale: "en_US",

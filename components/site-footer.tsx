@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { company, navLinks, areas, serviceLinks } from "@/lib/data";
-import { resourceLinks } from "@/lib/content";
 import { Logo } from "@/components/logo";
 import { CameraIcon, PhoneIcon } from "@/components/icons";
+
+const serviceHrefs = new Set(serviceLinks.map((link) => link.href));
+// Nav links not already listed under Services (Business Services is in both lists).
+const siteLinks = navLinks.filter((link) => link.href !== "/" && !serviceHrefs.has(link.href));
 
 export function SiteFooter() {
   return (
@@ -12,8 +15,9 @@ export function SiteFooter() {
           <div className="ftr-about">
             <Logo withTagline={false} />
             <p>
-              Kirkland-based junk removal, roof moss cleaning and pressure washing across Greater Seattle and the
-              Eastside. Licensed and insured. Trusted by local real estate agents.
+              Kirkland-based junk removal, storm debris cleanup, roof moss removal and pressure washing across King
+              County and south Snohomish County. Pickups start at ${company.startingPrice}. Licensed and insured, WA
+              L&amp;I license {company.licenseNumber}.
             </p>
             <div className="ftr-ctas">
               <a className="btn btn-sky btn-sm" href={company.textHref}>
@@ -30,15 +34,21 @@ export function SiteFooter() {
               <br />
               <a href={`mailto:${company.email}`}>{company.email}</a>
               <br />
-              {company.address}
+              {company.hoursDisplay}
+              <br />
+              Based in {company.address}. Service area business, no storefront.
             </p>
-            {company.instagramHref ? (
-              <p>
-                <a href={company.instagramHref} target="_blank" rel="noreferrer">
-                  Instagram
-                </a>
-              </p>
-            ) : null}
+            <p className="ftr-social">
+              <a href={company.facebookHref} target="_blank" rel="noreferrer">
+                Facebook
+              </a>
+              <a href={company.instagramHref} target="_blank" rel="noreferrer">
+                Instagram
+              </a>
+              <a href={company.mapsHref} target="_blank" rel="noreferrer">
+                Google Maps
+              </a>
+            </p>
           </div>
 
           <div>
@@ -52,7 +62,7 @@ export function SiteFooter() {
             </ul>
             <h2 className="mt">Site links</h2>
             <ul>
-              {navLinks.map((link) => (
+              {siteLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href}>{link.label}</Link>
                 </li>
@@ -61,15 +71,7 @@ export function SiteFooter() {
           </div>
 
           <div>
-            <h2>Resources</h2>
-            <ul>
-              {resourceLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href}>{link.title}</Link>
-                </li>
-              ))}
-            </ul>
-            <h2 className="mt">Policies</h2>
+            <h2>Policies</h2>
             <ul>
               <li>
                 <Link href="/privacy-policy">Privacy Policy</Link>
@@ -86,7 +88,7 @@ export function SiteFooter() {
           <div>
             <h2>Service area</h2>
             <ul className="chips">
-              {areas.slice(0, 8).map((area) => (
+              {areas.map((area) => (
                 <li key={area}>{area}</li>
               ))}
             </ul>

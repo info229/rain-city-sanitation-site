@@ -6,7 +6,7 @@ import { company } from "@/lib/data";
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy | Rain City Sanitation",
   description:
-    "Learn how Rain City Sanitation collects, uses, and protects customer information submitted through this website.",
+    "How Rain City Sanitation handles the information you share when you text, call or email us about junk removal, roof moss or pressure washing service.",
   path: "/privacy-policy",
 });
 

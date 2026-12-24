@@ -1,24 +1,27 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CtaGroup } from "@/components/cta-group";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
 import { SectionHeading } from "@/components/section-heading";
 import { WorkEvidence } from "@/components/work-evidence";
+import { doINeedToBeHomeFaq } from "@/lib/data";
 import { faqSchema, serviceSchema } from "@/lib/schema";
-import { pageMetadata } from "@/lib/seo";
+import { ogImages, pageMetadata } from "@/lib/seo";
 import { baPairs, jobPhotos } from "@/lib/work";
 
 const path = "/storm-debris-yard-waste-removal";
 const description =
-  "Branches, brush and storm debris piling up after the windstorm? Text a photo to Rain City Sanitation for a free quote. Serving Kirkland, Bellevue, Redmond, Seattle and nearby.";
+  "Storm debris, yard waste and downed tree cleanup in Seattle and the Eastside. We load and haul branches, brush and logs. Text a photo for a fast quote.";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Storm Debris & Yard Waste Removal, Seattle & Eastside | Rain City Sanitation",
+  title: "Storm Debris & Yard Waste Removal | Rain City Sanitation",
   description,
   path,
+  ogImage: ogImages.storm,
 });
 
 const stormAreas = [
@@ -40,20 +43,21 @@ const haulList = [
   "Brush, shrubs and hedge trimmings",
   "Bagged leaves and loose yard debris",
   "Broken fencing, lattice and storm-damaged patio items",
-  "Downed trees and large limbs on the ground, cut up and hauled away (very large evergreens excluded)",
+  "Downed trees and large limbs already on the ground, cut up and hauled away (not large evergreens)",
+  "Small trees cut down and hauled away",
 ];
 
 const steps = [
   { title: "Text a photo", copy: "Text a photo of the pile and your address or ZIP code." },
-  { title: "Get a price", copy: "Get a price from a real person on our crew. No call center." },
+  { title: "Get a price", copy: "Someone on our crew replies with a price." },
   { title: "We load and haul.", copy: "You don't need to drag anything to the curb." },
 ];
 
 const whyPoints = [
   "Rated 5.0 on Google",
   "Local owner-run crew based in Kirkland",
-  "Insured for downed-tree cleanup",
-  "Evening and weekend appointments",
+  "Licensed and insured",
+  "Open every day, 8 AM to 9 PM",
   "Clear pricing before we start",
 ];
 
@@ -65,13 +69,20 @@ const faqs = [
   },
   {
     question: "How do I get a price?",
-    answer: "Text a photo of the pile. Seeing it lets us give a real number instead of a guess.",
+    answer:
+      "Text a photo of the pile. Seeing it lets us give a real number instead of a guess. Pickups start at $60, and bigger piles are priced by volume and access.",
   },
   {
-    question: "Can you clean up a tree that came down in the storm?",
+    question: "Do you cut down trees?",
     answer:
-      "Yes. We're insured for downed-tree cleanup. We cut up and haul trees that are already on the ground. Very large evergreens need a tree service with heavier equipment, and we'll tell you up front if yours is one of them. A tree that's leaning, hung up in other trees or near a power line needs an arborist or your utility first.",
+      "Small ones, yes. We cut up and haul trees that are already on the ground, and we can cut down small trees. We don't cut down large evergreens; those need a tree service with heavier equipment. A tree that's leaning, hung up in other trees or near a power line needs an arborist or your utility first.",
   },
+  {
+    question: "Do you take yard waste when there hasn't been a storm?",
+    answer:
+      "Yes. Brush, branches, hedge trimmings, leaves and bagged yard waste, any time of year. Text a photo of the pile for a price.",
+  },
+  doINeedToBeHomeFaq,
 ];
 
 export default function StormDebrisPage() {
@@ -87,14 +98,25 @@ export default function StormDebrisPage() {
         })}
       />
       <JsonLd data={faqSchema(faqs)} />
+      <Breadcrumbs crumbs={[{ name: "Storm Debris & Yard Waste Removal", path }]} />
 
       <PageHero
         eyebrow="Storm & Yard Waste"
-        title="Storm Debris and Yard Waste Removal Across Seattle and the Eastside"
-        copy="Winter storms leave yards full of branches, limbs and soaked brush that won't fit in the yard-waste cart. Rain City Sanitation is a local crew that loads it, hauls it and takes it to the proper disposal site, so you don't have to make a dozen trips."
-        ctaProps={{ textFirst: true, textLabel: "Text a photo for a free quote", callLabel: "Call", estimateLabel: "Get an instant estimate" }}
+        title="Storm Debris, Yard Waste and Downed Tree Cleanup in Seattle and the Eastside"
+        copy="Branches, limbs, brush and trees that are already down, loaded and hauled to the proper disposal site. We can cut down small trees too, but not large evergreens. Text a photo for a price. Pickups start at $60."
+        ctaProps={{ textFirst: true, estimateLabel: "Get an instant estimate" }}
       >
-        <p className="mt-6 text-base font-bold text-white sm:text-lg">Pickups start at $60 for qualifying items.</p>
+        <p className="mt-6 max-w-2xl text-sm leading-7 text-muted">
+          Clearing more than yard debris? We also do{" "}
+          <Link className="prose-link" href="/junk-removal">
+            junk removal for furniture, appliances and cleanouts
+          </Link>{" "}
+          and{" "}
+          <Link className="prose-link" href="/roof-moss-removal">
+            roof moss removal
+          </Link>
+          .
+        </p>
       </PageHero>
 
       <section className="section-space bg-white">
@@ -116,7 +138,7 @@ export default function StormDebrisPage() {
             <div className="relative h-72 sm:h-96">
               <Image
                 src="/gallery-truck.jpg"
-                alt="Rain City Sanitation crew unloading a dump trailer at a disposal facility"
+                alt="Rain City Sanitation crew unloading a dump trailer of debris at a disposal facility"
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 45vw"
@@ -209,7 +231,7 @@ export default function StormDebrisPage() {
           <div>
             <SectionHeading eyebrow="FAQ" title="Storm cleanup questions" />
             <div className="mt-8">
-              <CtaGroup textFirst textLabel="Text a photo for a free quote" callLabel="Call" estimateLabel="Get an instant estimate" />
+              <CtaGroup textFirst estimateLabel="Get an instant estimate" />
             </div>
           </div>
           <FaqAccordion items={faqs} />

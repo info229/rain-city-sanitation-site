@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import { CtaGroup } from "@/components/cta-group";
 import { MoreServices } from "@/components/more-services";
@@ -8,9 +9,9 @@ import { ServiceGrid } from "@/components/service-grid";
 import { restrictedItems } from "@/lib/data";
 
 export const metadata: Metadata = pageMetadata({
-  title: "What We Take | Rain City Sanitation",
+  title: "What We Take: Junk Removal Items | Rain City Sanitation",
   description:
-    "See the common junk removal categories Rain City Sanitation handles across Seattle and the Eastside.",
+    "What our junk removal crew takes in Seattle and the Eastside: furniture, appliances, mattresses, hot tubs, yard waste and debris. Text a photo for a quote.",
   path: "/what-we-take",
 });
 
@@ -19,16 +20,26 @@ export default function WhatWeTakePage() {
     <>
       <PageHero
         eyebrow="What We Take"
-        title="Common junk removal categories we haul every week"
-        copy="From single furniture pieces to mixed cleanouts, we handle the bulky, awkward, and time-consuming stuff so customers do not have to."
-      />
+        title="What our junk removal crew takes in Seattle and the Eastside"
+        copy="Single furniture pieces, appliances, hot tubs and full cleanouts. We do the lifting, loading and haul-away. Pickups start at $60. Text a photo and we reply with a price."
+      >
+        <p className="mt-6 text-sm leading-7 text-muted">
+          <Link className="prose-link" href="/junk-removal">
+            How our junk removal service works
+          </Link>{" "}
+          ·{" "}
+          <Link className="prose-link" href="/instant-quote">
+            Junk removal cost estimate
+          </Link>
+        </p>
+      </PageHero>
 
       <section className="section-space">
         <div className="container-shell">
           <SectionHeading
             eyebrow="Removal Categories"
-            title="Built for everyday pickups and heavier specialty jobs"
-            copy="A quick scan of the common categories we haul, from everyday furniture pickups to heavier specialty removals."
+            title="Everyday pickups and heavier specialty jobs"
+            copy="The common categories we haul. Not sure about an item? Text a photo and ask."
           />
           <div className="mt-10">
             <ServiceGrid />
@@ -49,7 +60,7 @@ export default function WhatWeTakePage() {
             <SectionHeading
               eyebrow="Special Handling"
               title="Restricted items need approval first"
-              copy="Some materials require special disposal rules or may need to be declined. Contact us before booking if your load includes anything in this list."
+              copy="Some materials need special disposal or may be declined. Text or call before booking if your load includes anything on this list."
             />
             <div className="mt-8">
               <CtaGroup />

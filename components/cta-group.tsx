@@ -3,6 +3,7 @@ import { company } from "@/lib/data";
 
 export type CtaGroupProps = {
   centered?: boolean;
+  /** Kept for existing callers; the estimate button shows unless showEstimate is false. */
   includeEstimate?: boolean;
   /** Hide the instant-estimate button (e.g. on services the estimator does not price). */
   showEstimate?: boolean;
@@ -15,16 +16,15 @@ export type CtaGroupProps = {
 
 export function CtaGroup({
   centered = false,
-  includeEstimate = false,
   showEstimate = true,
   textFirst = false,
   estimateLabel,
-  callLabel = "Call Now",
-  textLabel = "Text a Photo",
+  callLabel = `Call ${company.phoneDisplay}`,
+  textLabel = "Text a photo",
 }: CtaGroupProps) {
   const estimate = showEstimate ? (
     <Link key="estimate" className={textFirst ? "cta-secondary" : "cta-primary"} href="/instant-quote">
-      {estimateLabel ?? (includeEstimate ? "Start Instant Estimate" : "Get My Estimate")}
+      {estimateLabel ?? "Get an instant junk removal estimate"}
     </Link>
   ) : null;
   const call = (

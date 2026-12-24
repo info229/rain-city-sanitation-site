@@ -6,9 +6,9 @@ import { SectionHeading } from "@/components/section-heading";
 import { blogPosts } from "@/lib/content";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Junk Removal Tips | Rain City Sanitation",
+  title: "Junk Removal Tips & Pricing Guides | Rain City Sanitation",
   description:
-    "Helpful junk removal articles, pricing guidance, and pickup tips for Seattle and the Eastside.",
+    "Junk removal tips and pricing guides for Seattle and the Eastside: what it costs, what we take and how to get a fast quote. Text a photo for a price today.",
   path: "/blog",
 });
 
@@ -17,16 +17,16 @@ export default function BlogPage() {
     <>
       <PageHero
         eyebrow="Resources"
-        title="Junk removal tips, how-tos, and local pricing guidance"
-        copy="Simple articles that help customers understand pricing, prep for pickup, and make faster decisions without digging through generic advice."
+        title="Junk removal tips and pricing guides for Seattle and the Eastside"
+        copy="Short articles on what junk removal costs, what changes the price, what we take and how to get a quote fast."
       />
 
       <section className="section-space">
         <div className="container-shell">
           <SectionHeading
             eyebrow="Articles"
-            title="Clean, useful reads"
-            copy="Built to answer the questions people usually ask before they text, call, or book a pickup."
+            title="Articles"
+            copy="Answers to the questions people ask before they text, call or book a pickup."
           />
 
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
@@ -37,11 +37,15 @@ export default function BlogPage() {
                   <span className="text-muted">{post.readTime}</span>
                   <span className="text-muted">{post.publishedOn}</span>
                 </div>
-                <h2 className="mt-4 text-2xl font-extrabold text-ink">{post.title}</h2>
+                <h2 className="mt-4 text-2xl font-extrabold text-ink">
+                  <Link href={`/blog/${post.slug}`} className="hover:underline">
+                    {post.title}
+                  </Link>
+                </h2>
                 <p className="mt-4 text-sm leading-7 text-muted">{post.excerpt}</p>
                 <div className="mt-6">
                   <Link href={`/blog/${post.slug}`} className="cta-secondary">
-                    Read article
+                    Read the article<span className="sr-only">: {post.title}</span>
                   </Link>
                 </div>
               </article>

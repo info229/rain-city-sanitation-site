@@ -6,6 +6,11 @@ export const company = {
   textHref: "sms:+12069736485",
   email: "info@raincitysanitation.com",
   instagramHref: "https://www.instagram.com/rain_city_sanitation/",
+  facebookHref: "https://www.facebook.com/profile.php?id=61566151973819",
+  mapsHref: "https://www.google.com/maps?cid=17524305295931546993",
+  hoursDisplay: "Every day, 8 AM to 9 PM",
+  startingPrice: 60,
+  licenseNumber: "RAINCCS762QG",
   serviceArea: "Greater Seattle & Eastside",
   serviceAreaLong:
     "Greater Seattle, Bellevue, Kirkland, Renton, Kent, Lynnwood, Redmond, Shoreline, Issaquah, Bothell, Sammamish, Woodinville, Kenmore, Mercer Island, Newcastle, and nearby Eastside communities.",
@@ -31,8 +36,8 @@ export const serviceLinks = [
 
 export const trustPoints = [
   "On-Time Service You Can Count On",
-  "Fast, Hassle-Free Quotes",
-  "Honest Pricing - No Surprises",
+  "Fast Quotes by Text",
+  "Clear Pricing Before We Start",
   "Fully Licensed & Insured Professionals",
 ];
 
@@ -143,19 +148,36 @@ export const testimonials = [
   },
 ];
 
+// Shared FAQ answers. FAQPage structured data is built from these same objects, so the
+// visible text and the schema always match.
+export const doINeedToBeHomeFaq = {
+  question: "Do I need to be home for the pickup?",
+  // [OWNER TO CONFIRM] whether unattended curbside or outdoor pickups are offered. Until confirmed,
+  // this answer only states what is certain and asks the customer to raise it when they text.
+  answer:
+    "Let us know when you text your photo. For inside jobs, someone needs to let us in. For outdoor or curbside pickups, we can talk through whether you need to be there.",
+};
+
 export const faqs = [
   {
-    question: "Do you offer same-day junk removal?",
+    question: "What do you take?",
     answer:
-      "Yes, same-day and next-day appointments are often available across Seattle and the Eastside depending on crew availability.",
+      "Furniture, appliances, mattresses, hot tubs, garage and estate cleanouts, construction debris and light demolition, plus yard waste and storm debris. Hazardous chemicals, paints, solvents, asbestos and pressurized tanks need approval first.",
   },
   {
-    question: "What affects the final price?",
+    question: "How does pricing work?",
     answer:
-      "Volume, weight, material type, stairs or access limitations, disassembly, and specialty disposal needs all affect the exact price.",
+      "Pickups start at $60. The final price depends on volume, weight, material, access such as stairs, and any disassembly. Text a photo and we reply with a price range before anything is booked.",
   },
+  {
+    question: "Do you offer same-day or next-day junk removal?",
+    answer:
+      "Often, yes. Same-day and next-day pickups depend on the crew's schedule. We work every day from 8 AM to 9 PM, so text a photo early in the day for the best chance.",
+  },
+  doINeedToBeHomeFaq,
   {
     question: "What payment methods do you accept?",
+    // [OWNER TO CONFIRM] payment methods and commercial invoicing (carried over from the original site).
     answer:
       "Most customers pay by card, cash, or digital wallet. We can also discuss invoicing for repeat commercial clients.",
   },
@@ -165,7 +187,6 @@ export const faqs = [
       "Yes. A few clear photos and your address help us respond quickly with an accurate price range and appointment options.",
   },
 ];
-
 export const galleryPlaceholders = [
   {
     title: "Garage Demo Cleanup",
