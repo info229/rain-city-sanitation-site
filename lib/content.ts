@@ -235,8 +235,7 @@ export const industryPages: IndustryPage[] = [
       "Fixture, cabinet, and material haul-away",
     ],
     pricingGuidance: [
-      // [OWNER TO CONFIRM] This says $350 per ton; lib/data.ts itemPricing lists construction debris at $335 per ton. Prices were not changed.
-      "Construction debris starts around $350 per ton depending on material and access",
+      "Construction debris is $375 per ton, based on weight and material",
       "Light demo and post-construction cleanup jobs are usually scoped by labor, material, and disposal mix",
       "Smaller mixed cleanup jobs can often be priced from photos before arrival",
       "Bigger contractor loads are typically quoted by volume, weight, and labor conditions",

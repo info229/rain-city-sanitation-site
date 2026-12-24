@@ -121,4 +121,4 @@ Based on the live site commit `f3c67f0` (main) and the drafts in `RCS-SEO-Drafts
 1. Do customers need to be home? The FAQ only says someone must let us in for inside jobs and that outdoor or curbside pickups can be discussed by text. Confirm whether unattended pickups are offered.
 2. Payment methods (card, cash, digital wallet, commercial invoicing), carried over from the original site.
 3. Roof moss: whether a moss treatment spray is part of the job. The page now lists only the verified steps (inspect, hand-remove moss, clean shingles, clear gutters).
-4. Contractor page says construction debris "starts around $350 per ton"; the price list in `lib/data.ts` says $335 per ton. Neither was changed.
+4. Resolved: the owner set construction debris at $375 per ton. Updated in `lib/data.ts` (price list), `lib/estimator.ts` (the per-ton constant only) and the contractor page copy in `lib/content.ts`.

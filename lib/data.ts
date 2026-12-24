@@ -48,7 +48,7 @@ export const itemPricing = [
   { item: "Large Appliances & Electronics", price: "$45-$100", note: "Washers, dryers, refrigerators, TVs, and more." },
   { item: "Hot Tubs / Specialty Items", price: "Starting at $300", note: "Custom quote based on labor, teardown, and haul-away needs." },
   { item: "Yard Waste", price: "$175 per yard", note: "Brush, trimmings, clippings, and bagged landscape debris." },
-  { item: "Construction Debris", price: "$335 per ton", note: "Mixed demo debris with pricing based on weight and material." },
+  { item: "Construction Debris", price: "$375 per ton", note: "Mixed demo debris with pricing based on weight and material." },
   { item: "Concrete", price: "$200 per yard", note: "Heavy material pricing reflects handling and disposal cost." },
 ];
 

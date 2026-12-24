@@ -74,7 +74,7 @@ export const estimateItems: EstimateItemDefinition[] = [
   { id: "appliance", label: "Appliance", min: 35, max: 55, helper: "Not including fridges or AC units" },
   { id: "electronics", label: "Electronics", min: 10, max: 45, helper: "TVs, monitors, printers, and other electronics" },
   { id: "yard-waste", label: "Yard Waste (per yard)", min: 150, max: 150, helper: "No range, per cubic yard" },
-  { id: "construction-debris", label: "Construction Debris (per ton)", min: 350, max: 350, helper: "No range, per ton equivalent" },
+  { id: "construction-debris", label: "Construction Debris (per ton)", min: 375, max: 375, helper: "No range, per ton equivalent" },
 ];
 
 const stairsAdjustment = {
