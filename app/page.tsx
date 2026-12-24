@@ -63,7 +63,7 @@ export default function HomePage() {
     <>
       <section className="hero glow" aria-labelledby="h1">
         <div className="wrap hero-grid">
-          <div>
+          <div className="hero-copy">
             <h1 id="h1" className="eyebrow">
               Junk removal, roof moss &amp; pressure washing in Kirkland &amp; Seattle
             </h1>
@@ -104,24 +104,6 @@ export default function HomePage() {
             </ul>
           </div>
           <div className="phone-stage">
-            <div className="float-chip" style={{ left: "-4%", top: "18%" }}>
-              <CameraIcon />
-              <span>
-                <b>1.</b> Text a photo
-              </span>
-            </div>
-            <div className="float-chip" style={{ right: "-2%", top: "46%" }}>
-              <DollarIcon />
-              <span>
-                <b>2.</b> Get a price
-              </span>
-            </div>
-            <div className="float-chip" style={{ left: "2%", bottom: "14%" }}>
-              <CalendarCheckIcon />
-              <span>
-                <b>3.</b> Booked
-              </span>
-            </div>
             <div
               className="phone"
               role="img"
@@ -154,6 +136,7 @@ export default function HomePage() {
                   </div>
                   <div className="msg quote-card d4">
                     <small>Your price range</small>
+                    <div className="amt">Pickups start at $60</div>
                     <div className="qc-sub">Lifting, loading and haul-away included.</div>
                   </div>
                   <div className="msg me d5">Book it.</div>
@@ -173,6 +156,26 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+          <ol className="flow-steps hero-steps" aria-label="How it works">
+            <li>
+              <CameraIcon />
+              <span>
+                <b>1.</b> Text a photo
+              </span>
+            </li>
+            <li>
+              <DollarIcon />
+              <span>
+                <b>2.</b> Get a price
+              </span>
+            </li>
+            <li>
+              <CalendarCheckIcon />
+              <span>
+                <b>3.</b> Booked
+              </span>
+            </li>
+          </ol>
         </div>
       </section>
 

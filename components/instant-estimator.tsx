@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CameraIcon, PhoneIcon } from "@/components/icons";
 import { company } from "@/lib/data";
 import {
@@ -79,7 +79,28 @@ function priceText(min: number, max: number) {
   return min === max ? formatCurrency(min) : `${formatCurrency(min)}–${formatCurrency(max)}`;
 }
 
-export function InstantEstimator() {
+type InstantEstimatorProps = {
+  /**
+   * "always": the mobile estimate bar is always on (the /instant-quote page).
+   * "in-view": the bar only shows while the estimator is on screen (embedded on a service page).
+   */
+  stickyBar?: "always" | "in-view";
+};
+
+export function InstantEstimator({ stickyBar = "always" }: InstantEstimatorProps = {}) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  const barOn = stickyBar === "always" || inView;
+
+  useEffect(() => {
+    if (stickyBar !== "in-view") return;
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [stickyBar]);
+
   const [selections, setSelections] = useState<EstimateSelections>(initialSelections);
   const estimate = useMemo(() => calculateEstimate(selections), [selections]);
   const hasItems = estimate.lineItems.length > 0;
@@ -173,7 +194,7 @@ export function InstantEstimator() {
   ) : null;
 
   return (
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-3xl" ref={rootRef}>
       <h2 className="q-h">1. How big is the loose pile?</h2>
       <div className="q-load" role="group" aria-label="Loose pile size">
         {piles.map((option) => {
@@ -296,7 +317,7 @@ export function InstantEstimator() {
       </div>
 
       {/* Under 1024px: one compact sticky bar instead of the full card. Tapping the range opens the details sheet. */}
-      {sheetOpen ? (
+      {sheetOpen && barOn ? (
         <div className="q-sheet" id="q-sheet" role="dialog" aria-label="Estimate details" data-track="quote-bar">
           <div className="flex items-start justify-between gap-4">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Your estimated range</p>
@@ -313,7 +334,12 @@ export function InstantEstimator() {
           </a>
         </div>
       ) : null}
-      <div className="q-bar" role="region" aria-label="Your estimate" data-track="quote-bar">
+      <div
+        className={barOn ? "q-bar q-bar--on" : "q-bar"}
+        role="region"
+        aria-label="Your estimate"
+        data-track="quote-bar"
+      >
         <button
           type="button"
           className="q-bar-range"

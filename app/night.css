@@ -129,9 +129,6 @@ ul{margin:0;padding:0}
 .flow-steps{display:flex;gap:6px;margin-top:18px;font-size:12.5px;color:var(--muted);flex-wrap:wrap;justify-content:center}
 .flow-steps li{list-style:none;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--chip);border:1px solid var(--line)}
 .flow-steps b{color:var(--accent);font-weight:700}
-.float-chip{position:absolute;display:none;align-items:center;gap:8px;padding:10px 13px;border-radius:10px;background:var(--panel);border:1px solid var(--line2);font-size:13px;box-shadow:0 18px 40px -20px rgba(0,0,0,.6)}
-.float-chip svg{width:18px;height:18px;color:var(--accent)}
-@media (min-width:1100px){.float-chip{display:flex}}
 
 /* ---------- Services ---------- */
 .svc-grid{display:grid;gap:12px}
@@ -234,7 +231,6 @@ ul{margin:0;padding:0}
 /* ---------- Hub ---------- */
 .svc-feature .tag svg{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-left:4px}
 .cmp h3 svg{width:22px;height:22px;flex:none;color:var(--accent)}
-.float-chip{z-index:3}
 .t-night .glow-mid{background:radial-gradient(44rem 26rem at 88% 40%,rgba(24,174,233,.14),transparent 70%)}
 
 /* ---------- Round 2: RCS brand ---------- */
@@ -569,7 +565,8 @@ h1.eyebrow,.intro-card h1.eyebrow{font-size:12px;font-weight:600;letter-spacing:
 .q-bar,.q-sheet{display:none}
 @media (max-width:1023.98px){
   .q-total{display:none}
-  .q-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:center;gap:10px;min-height:68px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(4,12,22,.95);border-top:1px solid rgba(82,201,255,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .q-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;align-items:center;gap:10px;min-height:68px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:rgba(4,12,22,.95);border-top:1px solid rgba(82,201,255,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .q-bar.q-bar--on{display:flex}
   .q-bar-range{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:4px 2px;background:none;border:0;color:var(--text);text-align:left;cursor:pointer;font:inherit}
   .q-bar-range small{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
   .q-bar-range b{max-width:100%;font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -579,8 +576,8 @@ h1.eyebrow,.intro-card h1.eyebrow{font-size:12px;font-weight:600;letter-spacing:
   .q-sheet .range{font-size:32px;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-top:4px}
   .q-sheet-close{min-height:40px;padding:0 12px;border-radius:8px;border:1px solid var(--line2);background:transparent;color:var(--text);font-weight:600;cursor:pointer}
   /* One sticky bar only: hide the global Call/Text bar on this page and keep the page end clear of the estimate bar */
-  body:has(.q-bar) .mbar{display:none}
-  body:has(.q-bar){padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  body:has(.q-bar--on) .mbar{display:none}
+  body:has(.q-bar--on){padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 }
 @media (max-width:360px){.q-bar-range b{font-size:17px}.q-bar .btn{padding:0 10px;font-size:14px}}
 
@@ -600,3 +597,27 @@ h1.eyebrow,.intro-card h1.eyebrow{font-size:12px;font-weight:600;letter-spacing:
   .ba-soon .eyebrow{display:none}
   .ba-soon p{max-width:none;font-size:15px;line-height:1.35}
 }
+/* Fix: home hero phone (in-flow steps, phone sized to its content, hero fits the screen) */
+.phone{aspect-ratio:auto;height:auto;display:flex;flex-direction:column}
+.screen{height:auto;flex:1 1 auto;min-height:0}
+.sms-head{padding-top:38px}
+.thread{flex:1 1 auto;min-height:0}
+.msg.photo{width:54%}
+.msg.photo img{aspect-ratio:auto;height:124px;object-fit:cover}
+.quote-card .amt{font-size:16px;line-height:1.25;margin:3px 0 2px}
+.hero-steps{gap:6px;margin:-24px 0 0;padding:0;justify-content:center}
+.hero-steps li{white-space:nowrap}
+.hero-steps svg{width:15px;height:15px;color:var(--accent);flex:none}
+@media (max-width:429.98px){.hero-steps svg{display:none}.hero-steps{font-size:12px}.hero-steps li{padding:6px 9px}}
+@media (min-width:980px){
+  .hero{min-height:calc(100svh - 64px);display:grid;align-content:center;padding-block:clamp(24px,4svh,56px)}
+  .hero-grid{grid-template-areas:"copy phone" "steps phone";grid-template-rows:auto auto;row-gap:22px}
+  .hero-copy{grid-area:copy;align-self:end}
+  .hero-steps{grid-area:steps;align-self:start;justify-content:flex-start;margin:0}
+  .phone-stage{grid-area:phone;align-self:center}
+  .phone{max-height:calc(100svh - 64px - 32px)}
+  .msg.photo img{height:clamp(64px,calc(100svh - 530px),124px)}
+}
+
+/* /junk-removal: embedded instant estimate */
+#price{scroll-margin-top:72px}

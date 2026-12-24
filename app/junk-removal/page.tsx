@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CtaGroup } from "@/components/cta-group";
 import { FaqAccordion } from "@/components/faq-accordion";
+import { InstantEstimator } from "@/components/instant-estimator";
 import { JsonLd } from "@/components/json-ld";
 import { MoreServices } from "@/components/more-services";
 import { PageHero } from "@/components/page-hero";
@@ -70,6 +71,19 @@ export default function JunkRemovalPage() {
         </div>
       </ScrollScene>
 
+      <section id="price" className="section-space price-sec" aria-labelledby="price-h">
+        <div className="container-shell">
+          <div className="mx-auto mb-8 max-w-3xl">
+            <span className="eyebrow">Instant estimate</span>
+            <h2 id="price-h" className="h2">
+              Get your price range in 30 seconds
+            </h2>
+            <p className="text-muted">Tap your pile size and big items. Text us a photo to lock it in.</p>
+          </div>
+          <InstantEstimator stickyBar="in-view" />
+        </div>
+      </section>
+
       <PageHero
         eyebrow="Junk Removal"
         titleAs="h2"
@@ -80,6 +94,9 @@ export default function JunkRemovalPage() {
         <ul className="links-row">
           <li className="list-none">
             <Link href="/what-we-take">What our junk removal crew takes</Link>
+          </li>
+          <li className="list-none">
+            <a href="#price">See your price range</a>
           </li>
           <li className="list-none">
             <Link href="/instant-quote">Junk removal cost estimate</Link>
