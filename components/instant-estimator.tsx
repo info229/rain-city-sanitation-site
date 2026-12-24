@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CameraIcon, PhoneIcon } from "@/components/icons";
 import { company } from "@/lib/data";
 import {
@@ -83,6 +83,16 @@ export function InstantEstimator() {
   const [selections, setSelections] = useState<EstimateSelections>(initialSelections);
   const estimate = useMemo(() => calculateEstimate(selections), [selections]);
   const hasItems = estimate.lineItems.length > 0;
+  const [sheetOpen, setSheetOpen] = useState(false);
+
+  useEffect(() => {
+    if (!sheetOpen) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") setSheetOpen(false);
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [sheetOpen]);
 
   const pile = (["small-misc", "medium-misc", "large-misc"] as PileId[]).find(
     (id) => (selections.items[id] || 0) > 0,
@@ -124,6 +134,36 @@ export function InstantEstimator() {
     ? `Hi Rain City, I used the instant quote: ${summary}. Estimate ${rangeText}. Here's a photo:`
     : "Hi Rain City, here's a photo of what I need removed:";
   const smsHref = `${company.textHref}?&body=${encodeURIComponent(smsBody)}`;
+
+  const noteText = hasItems
+    ? `Includes the ${formatCurrency(SERVICE_FEE)} service fee and estimated tax. We confirm the final price from your photo.`
+    : "Your range updates as you tap. Pickups start at $60.";
+
+  const breakdownList = hasItems ? (
+    <ul className="mt-2 grid gap-1">
+      {estimate.lineItems.map((line) => (
+        <li key={line.label} className="flex justify-between gap-4">
+          <span>
+            {line.label}
+            {line.quantity > 1 ? ` x${line.quantity}` : ""}
+          </span>
+          <span>{priceText(line.min, line.max)}</span>
+        </li>
+      ))}
+      {estimate.serviceFee ? (
+        <li className="flex justify-between gap-4">
+          <span>Service fee</span>
+          <span>{formatCurrency(estimate.serviceFee.min)}</span>
+        </li>
+      ) : null}
+      {estimate.tax ? (
+        <li className="flex justify-between gap-4">
+          <span>Estimated tax ({Math.round(estimate.tax.rate * 1000) / 10}%)</span>
+          <span>{priceText(estimate.tax.min, estimate.tax.max)}</span>
+        </li>
+      ) : null}
+    </ul>
+  ) : null;
 
   return (
     <div className="mx-auto max-w-3xl">
@@ -229,37 +269,11 @@ export function InstantEstimator() {
       <div className="q-total" aria-live="polite">
         <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Your estimated range</p>
         <p className="range">{rangeText ?? "Tap a pile or items"}</p>
-        <p className="mt-1 text-sm text-muted">
-          {hasItems
-            ? `Includes the ${formatCurrency(SERVICE_FEE)} service fee and estimated tax. We confirm the final price from your photo.`
-            : "Your range updates as you tap. Pickups start at $60."}
-        </p>
+        <p className="mt-1 text-sm text-muted">{noteText}</p>
         {hasItems ? (
           <details className="mt-2 text-sm text-muted">
             <summary className="cursor-pointer font-semibold text-ink">See breakdown</summary>
-            <ul className="mt-2 grid gap-1">
-              {estimate.lineItems.map((line) => (
-                <li key={line.label} className="flex justify-between gap-4">
-                  <span>
-                    {line.label}
-                    {line.quantity > 1 ? ` x${line.quantity}` : ""}
-                  </span>
-                  <span>{priceText(line.min, line.max)}</span>
-                </li>
-              ))}
-              {estimate.serviceFee ? (
-                <li className="flex justify-between gap-4">
-                  <span>Service fee</span>
-                  <span>{formatCurrency(estimate.serviceFee.min)}</span>
-                </li>
-              ) : null}
-              {estimate.tax ? (
-                <li className="flex justify-between gap-4">
-                  <span>Estimated tax ({Math.round(estimate.tax.rate * 1000) / 10}%)</span>
-                  <span>{priceText(estimate.tax.min, estimate.tax.max)}</span>
-                </li>
-              ) : null}
-            </ul>
+            {breakdownList}
           </details>
         ) : null}
         <div className="ctas">
@@ -272,6 +286,41 @@ export function InstantEstimator() {
             Call {company.phoneDisplay}
           </a>
         </div>
+      </div>
+
+      {/* Under 1024px: one compact sticky bar instead of the full card. Tapping the range opens the details sheet. */}
+      {sheetOpen ? (
+        <div className="q-sheet" id="q-sheet" role="dialog" aria-label="Estimate details">
+          <div className="flex items-start justify-between gap-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Your estimated range</p>
+            <button type="button" className="q-sheet-close" onClick={() => setSheetOpen(false)}>
+              Close
+            </button>
+          </div>
+          <p className="range">{rangeText ?? "Tap a pile or items"}</p>
+          <p className="mt-1 text-sm text-muted">{noteText}</p>
+          {hasItems ? <div className="mt-3 text-sm text-muted">{breakdownList}</div> : null}
+          <a className="btn btn-ghost mt-4 w-full" href={company.phoneHref}>
+            <PhoneIcon />
+            Call {company.phoneDisplay}
+          </a>
+        </div>
+      ) : null}
+      <div className="q-bar" role="region" aria-label="Your estimate">
+        <button
+          type="button"
+          className="q-bar-range"
+          aria-expanded={sheetOpen}
+          aria-controls="q-sheet"
+          onClick={() => setSheetOpen((open) => !open)}
+        >
+          <small>{sheetOpen ? "Hide details" : hasItems ? "Your range · details" : "Your range"}</small>
+          <b aria-live="polite">{rangeText ?? "Tap a pile or items"}</b>
+        </button>
+        <a className="btn btn-sky" href={smsHref}>
+          <CameraIcon />
+          Text to lock it in
+        </a>
       </div>
     </div>
   );
