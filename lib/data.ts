@@ -151,11 +151,9 @@ export const testimonials = [
 // Shared FAQ answers. FAQPage structured data is built from these same objects, so the
 // visible text and the schema always match.
 export const doINeedToBeHomeFaq = {
-  question: "Do I need to be home for the pickup?",
-  // [OWNER TO CONFIRM] whether unattended curbside or outdoor pickups are offered. Until confirmed,
-  // this answer only states what is certain and asks the customer to raise it when they text.
+  question: "Do I need to be home?",
   answer:
-    "Let us know when you text your photo. For inside jobs, someone needs to let us in. For outdoor or curbside pickups, we can talk through whether you need to be there.",
+    "No. Most jobs can be contactless. Leave items out or give us access, and we'll text you photos when the job is done.",
 };
 
 export const faqs = [
@@ -177,9 +175,8 @@ export const faqs = [
   doINeedToBeHomeFaq,
   {
     question: "What payment methods do you accept?",
-    // [OWNER TO CONFIRM] payment methods and commercial invoicing (carried over from the original site).
     answer:
-      "Most customers pay by card, cash, or digital wallet. We can also discuss invoicing for repeat commercial clients.",
+      "We take all major forms of payment and can send a digital receipt or invoice. Businesses can be invoiced.",
   },
   {
     question: "Is sending a photo really the fastest way to get a quote?",

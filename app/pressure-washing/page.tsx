@@ -9,7 +9,7 @@ import { PageHero } from "@/components/page-hero";
 import { ScrollScene } from "@/components/scenes/scroll-scene";
 import { SectionHeading } from "@/components/section-heading";
 import { WorkEvidence } from "@/components/work-evidence";
-import { company } from "@/lib/data";
+import { company, doINeedToBeHomeFaq } from "@/lib/data";
 import { faqSchema, serviceSchema } from "@/lib/schema";
 import { ogImages, pageMetadata } from "@/lib/seo";
 
@@ -55,6 +55,7 @@ const faqs = [
     answer:
       "Yes. We wash sidewalks and storefronts for businesses. Text photos and the address for a quote.",
   },
+  doINeedToBeHomeFaq,
   {
     question: "Where do you offer pressure washing?",
     answer:

@@ -8,13 +8,13 @@ import { PageHero } from "@/components/page-hero";
 import { ScrollScene } from "@/components/scenes/scroll-scene";
 import { SectionHeading } from "@/components/section-heading";
 import { WorkEvidence } from "@/components/work-evidence";
-import { company } from "@/lib/data";
+import { company, doINeedToBeHomeFaq } from "@/lib/data";
 import { faqSchema, serviceSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
 const path = "/roof-moss-removal";
 const description =
-  "Roof moss removal and roof cleaning in Seattle and the Eastside. We inspect, hand-remove moss, clean shingles and clear gutters. Text a photo for a quote.";
+  "Roof moss removal and roof cleaning in Seattle and the Eastside. We inspect, hand-remove moss, clean and treat shingles, clear gutters. Text a photo.";
 
 export const metadata: Metadata = pageMetadata({
   title: "Roof Moss Removal Seattle & Eastside | Rain City Sanitation",
@@ -26,7 +26,7 @@ export const metadata: Metadata = pageMetadata({
 const steps = [
   { title: "Inspect.", copy: "We check the roof, valleys and gutters before any work starts." },
   { title: "Hand-remove moss.", copy: "Moss comes off by hand, row by row, instead of blasting the shingles." },
-  { title: "Clean shingles.", copy: "Leftover moss and grime are cleaned off the shingles." },
+  { title: "Clean & treat shingles.", copy: "Leftover moss and grime are cleaned off, and the shingles are treated for moss." },
   { title: "Clear gutters.", copy: "Gutters are cleared and the moss and debris are hauled away." },
 ];
 
@@ -41,15 +41,13 @@ const faqs = [
   {
     question: "What does roof moss removal include?",
     answer:
-      "We inspect the roof, remove the moss by hand, clean the shingles and clear the gutters. The moss and debris are hauled away when we're done.",
+      "We inspect the roof, remove the moss by hand, clean and treat the shingles, then clear the gutters. The moss and debris are hauled away when we're done.",
   },
   {
     question: "How do I get a price?",
     answer: "Text a photo of your roof and your address. We reply with a price before any work is booked.",
   },
-  // [OWNER TO CONFIRM] The old copy mentioned a "treatment spray" and a leaf-blower clean-off. Those
-  // were removed because the verified process is inspect, hand-remove moss, clean shingles, clear
-  // gutters. If a moss treatment is applied, add it back here and in the steps above.
+  doINeedToBeHomeFaq,
   {
     question: "Where do you do roof moss removal?",
     answer:
@@ -84,7 +82,7 @@ export default function RoofMossRemovalPage() {
         eyebrow="Roof Moss Removal"
         titleAs="h2"
         title="Roof moss removal and roof cleaning in Kirkland, Bellevue and Seattle"
-        copy="Western Washington's wet winters grow moss fast, and moss holds water against your shingles. We remove it by hand, clean the shingles and clear the gutters while you stay on the ground. Text a photo of your roof for a price."
+        copy="Western Washington's wet winters grow moss fast, and moss holds water against your shingles. We remove it by hand, clean and treat the shingles, then clear the gutters while you stay on the ground. Text a photo of your roof for a price."
         ctaProps={ctaProps}
       />
 

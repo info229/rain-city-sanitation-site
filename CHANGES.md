@@ -59,7 +59,7 @@ Based on the live site commit `f3c67f0` (main) and the drafts in `RCS-SEO-Drafts
 4. Draft 03 FAQ "Will the city's yard-waste cart take storm debris?" was left out. It still says to verify the Seattle Public Utilities and Republic/Waste Management extra-bundle rules.
 5. Draft 03 "Rated 5.0 on Google by [N] local customers. [Link to reviews]" is shown as "Rated 5.0 on Google".
 6. Draft 03 photo slots (brush pile IMG_3153, branch trailer, cut logs) were not used. These photos are not in `/public` and still need the owner to confirm they're from his own jobs.
-7. Draft 04 roof step 2: "[Confirm the product type and whether it's safe for plants and pets.]" was dropped. The page only says "We spray the roof to treat what's left."
+7. Draft 04 roof step 2: "[Confirm the product type and whether it's safe for plants and pets.]" was dropped. Resolved in round 4: the owner confirmed a moss treatment is part of the shingle-cleaning step; no product is named.
 8. Draft 04 roof step 3: "[Confirm whether gutters are cleared as part of the job.]" was dropped. The page doesn't claim gutter cleaning.
 9. Draft 04 roof meta description: "gutters left clean" is now "debris hauled away" because gutter clearing is unconfirmed.
 10. Draft 04 roof FAQ "Do you pressure wash roofs? ... [Confirm.]" was left out.
@@ -117,8 +117,8 @@ Based on the live site commit `f3c67f0` (main) and the drafts in `RCS-SEO-Drafts
 - Accessibility: links that said "Read article", "View page" or "Explore page" now have descriptive text or screen-reader text; decorative letter badges are hidden from screen readers. `lang="en"`, skip link and theme-color were already in place.
 - Client bundles: the estimator and scroll-scene engine are small (about 11 KB and 29 KB of source). The scene markup strings (largest about 72 KB, roof) are sent in the page payload; worth moving to static HTML later if page weight becomes a concern.
 
-### Owner to confirm (marked `[OWNER TO CONFIRM]` in code, nothing published)
-1. Do customers need to be home? The FAQ only says someone must let us in for inside jobs and that outdoor or curbside pickups can be discussed by text. Confirm whether unattended pickups are offered.
-2. Payment methods (card, cash, digital wallet, commercial invoicing), carried over from the original site.
-3. Roof moss: whether a moss treatment spray is part of the job. The page now lists only the verified steps (inspect, hand-remove moss, clean shingles, clear gutters).
+### Owner to confirm (all resolved; no `[OWNER TO CONFIRM]` notes remain in code)
+1. Resolved: customers do not need to be home. The "Do I need to be home?" FAQ now says most jobs can be contactless and we text photos when the job is done. It appears on the junk, storm, roof and pressure washing pages (visible FAQ and FAQPage schema share the same text).
+2. Resolved: payment FAQ now reads "We take all major forms of payment and can send a digital receipt or invoice. Businesses can be invoiced." No brands listed.
+3. Resolved: the shingle-cleaning step includes a moss treatment. Roof copy, step cards (page and scroll scene: "Clean & treat shingles"), FAQ, meta description and Service schema now say we inspect, remove moss by hand, clean and treat the shingles, then clear the gutters. No product name or longevity claim.
 4. Resolved: the owner set construction debris at $375 per ton. Updated in `lib/data.ts` (price list), `lib/estimator.ts` (the per-ton constant only) and the contractor page copy in `lib/content.ts`.

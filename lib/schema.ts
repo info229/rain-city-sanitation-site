@@ -41,7 +41,7 @@ export const coreServices = [
     name: "Roof Moss Removal",
     path: "/roof-moss-removal",
     serviceType: "Roof moss removal",
-    description: "Roof inspection, moss removed by hand, shingles cleaned and gutters cleared.",
+    description: "Roof inspection, moss removed by hand, shingles cleaned and treated, gutters cleared.",
   },
   {
     name: "Pressure Washing",

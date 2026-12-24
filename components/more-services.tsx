@@ -10,7 +10,7 @@ const outdoorServices = [
   {
     href: "/roof-moss-removal",
     title: "Roof Moss Removal",
-    copy: "Roof inspected, moss removed by hand, shingles cleaned and gutters cleared.",
+    copy: "Roof inspected, moss removed by hand, shingles cleaned and treated, gutters cleared.",
   },
   {
     href: "/pressure-washing",
