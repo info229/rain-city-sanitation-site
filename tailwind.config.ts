@@ -22,6 +22,15 @@ const config: Config = {
           accent: "rgb(var(--color-accent) / <alpha-value>)",
         },
       },
+      // Night theme: on navy, "brand-dark" / "brand-soft" text must be light, while the same
+      // tokens stay dark for backgrounds. Text-only overrides keep every existing class readable.
+      textColor: {
+        brand: {
+          dark: "rgb(var(--color-accent) / <alpha-value>)",
+          soft: "#E8F6FF",
+        },
+        navy: "#0A1B32",
+      },
       boxShadow: {
         card: "var(--shadow-card)",
         lift: "var(--shadow-lift)",
@@ -38,7 +47,7 @@ const config: Config = {
         sans: ["var(--font-sans)", "Segoe UI", "sans-serif"],
       },
       backgroundImage: {
-        hero: "linear-gradient(135deg, rgba(15, 75, 92, 0.96), rgba(10, 25, 35, 0.94))",
+        hero: "linear-gradient(180deg, #07121F, #0A1B32)",
         sheen: "linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0))",
       },
     },

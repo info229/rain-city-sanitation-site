@@ -11,13 +11,13 @@ type PageHeroProps = {
 
 export function PageHero({ eyebrow, title, copy, showCtas = true, ctaProps, children }: PageHeroProps) {
   return (
-    <section className="bg-brand-dark text-white">
+    <section className="glow border-b border-line text-white">
       <div className="container-shell py-16 sm:py-20">
-        <span className="eyebrow border-white/10 bg-white/10 text-white/80">{eyebrow}</span>
-        <h1 className="max-w-3xl text-balance text-4xl font-extrabold tracking-tight sm:text-5xl">
+        <span className="eyebrow">{eyebrow}</span>
+        <h1 className="mt-4 max-w-3xl text-balance text-4xl font-bold tracking-[-0.04em] sm:text-5xl">
           {title}
         </h1>
-        <p className="mt-6 max-w-2xl text-base leading-8 text-white/78 sm:text-lg">{copy}</p>
+        <p className="mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg">{copy}</p>
         {showCtas ? (
           <div className="mt-8">
             <CtaGroup {...ctaProps} />

@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { AreaChips } from "@/components/area-chips";
-import { BeforeAfterGallery } from "@/components/before-after-gallery";
-import { CtaGroup } from "@/components/cta-group";
-import { MoreServices } from "@/components/more-services";
-import { SectionHeading } from "@/components/section-heading";
-import { TestimonialCards } from "@/components/testimonial-cards";
+import { BaSlider } from "@/components/ba-slider";
+import { junkArt, roofArt, washArt } from "@/components/home-art";
+import {
+  ArrowRightIcon,
+  CalendarCheckIcon,
+  CameraIcon,
+  DollarIcon,
+  HomeIcon,
+  PhoneIcon,
+  SendIcon,
+  ShieldIcon,
+} from "@/components/icons";
 import { resourceLinks } from "@/lib/content";
-import { company, companyProof, trustPoints } from "@/lib/data";
-import { getReviews } from "@/lib/reviews";
+import { areas, company, testimonials } from "@/lib/data";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -19,242 +24,313 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
 });
 
-export default async function HomePage() {
-  const { reviews, source, averageRating, totalRatings } = await getReviews();
+const segments = [
+  {
+    href: "/junk-removal",
+    title: "Junk removal & yard cleanup",
+    copy: "Junk, cleanouts, storm debris.",
+    art: junkArt,
+  },
+  {
+    href: "/roof-moss-removal",
+    title: "Roof & moss cleaning",
+    copy: "Moss off. Gutters clear.",
+    art: roofArt,
+  },
+  {
+    href: "/pressure-washing",
+    title: "Pressure washing",
+    copy: "Driveways, decks, siding, fences.",
+    art: washArt,
+  },
+];
 
+const moreLinks = [
+  { href: "/storm-debris-yard-waste-removal", label: "Storm debris & yard waste" },
+  { href: "/instant-quote", label: "Instant quote" },
+  { href: "/what-we-take", label: "What we take" },
+  { href: "/business-services", label: "Business services" },
+  { href: "/blog", label: "Junk tips blog" },
+];
+
+const homeBase = "Kirkland";
+const cities = [homeBase, ...areas.filter((city) => city !== homeBase)];
+
+export default function HomePage() {
   return (
     <>
-      <section className="hero-grid overflow-hidden border-b border-line/70">
-        <div className="container-shell grid gap-10 py-16 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-24">
+      <section className="hero glow" aria-labelledby="h1">
+        <div className="wrap hero-grid">
           <div>
-            <span className="eyebrow border-brand/20 bg-white/80 text-brand-dark shadow-sm">
-              Local Junk Removal | Greater Seattle & Eastside
-            </span>
-            <h1 className="max-w-3xl text-balance text-4xl font-extrabold tracking-tight text-brand-dark sm:text-5xl lg:text-6xl">
-              Junk Removal in Seattle and the Eastside, Fast Quotes, Fair Prices
+            <span className="eyebrow">Kirkland · Greater Seattle &amp; the Eastside</span>
+            <h1 id="h1">
+              Text a photo. <em>Get a price.</em> Get it gone.
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-8 text-muted sm:text-lg">
-              Same-day and next-day junk removal across Greater Seattle and the Eastside. Great
-              pricing, fast response, and reliable local crews. Text a photo and we&apos;ll reply
-              with a price.
+            <p className="lede">
+              Junk removal, roof moss and pressure washing. Pickups start at <strong>$60</strong>.
             </p>
-            <p className="mt-3 text-base font-bold text-brand-dark sm:text-lg">Pickups start at $60.</p>
-            <div className="mt-8">
-              <CtaGroup includeEstimate />
+            <div className="ctas">
+              <a className="btn btn-sky btn-lg" href={company.textHref}>
+                <CameraIcon />
+                Text a photo
+              </a>
+              <a className="btn btn-ghost btn-lg" href={company.phoneHref}>
+                <PhoneIcon />
+                Call {company.phoneDisplay}
+              </a>
             </div>
-            <div className="mt-10 grid gap-3 sm:grid-cols-2">
-              {trustPoints.map((point) => (
-                <div
-                  key={point}
-                  className="rounded-2xl border border-brand/10 bg-white/72 px-4 py-3 text-sm font-semibold text-brand-dark shadow-sm backdrop-blur"
-                >
-                  {point}
+            <ul className="trust">
+              <li>
+                <span className="stars" aria-hidden="true">
+                  ★★★★★
+                </span>
+                <span>
+                  <strong>5.0</strong> Google · 84 reviews
+                </span>
+              </li>
+              <li>
+                <ShieldIcon />
+                Licensed &amp; insured
+              </li>
+              <li>
+                <HomeIcon />
+                Trusted by local real estate agents
+              </li>
+            </ul>
+          </div>
+          <div className="phone-stage">
+            <div className="float-chip" style={{ left: "-4%", top: "18%" }}>
+              <CameraIcon />
+              <span>
+                <b>1.</b> Text a photo
+              </span>
+            </div>
+            <div className="float-chip" style={{ right: "-2%", top: "46%" }}>
+              <DollarIcon />
+              <span>
+                <b>2.</b> Get a price
+              </span>
+            </div>
+            <div className="float-chip" style={{ left: "2%", bottom: "14%" }}>
+              <CalendarCheckIcon />
+              <span>
+                <b>3.</b> Booked
+              </span>
+            </div>
+            <div
+              className="phone"
+              role="img"
+              aria-label="Example text conversation: a customer texts a photo of a junk pile, Rain City replies with a price range, and the pickup gets booked."
+            >
+              <div className="screen">
+                <div className="notch" />
+                <div className="sms-head">
+                  <div className="av">
+                    <Image src="/img/logo-128.webp" width={28} height={21} alt="" />
+                  </div>
+                  <b>Rain City Sanitation</b>
+                  <span>{company.phoneDisplay}</span>
                 </div>
+                <div className="thread" aria-hidden="true">
+                  <div className="msg me photo d1">
+                    <Image
+                      src="/img/slider-carport-before-1600.webp"
+                      width={800}
+                      height={600}
+                      sizes="220px"
+                      alt=""
+                    />
+                  </div>
+                  <div className="msg me d2">Can you clear all this?</div>
+                  <div className="typing d3">
+                    <i />
+                    <i />
+                    <i />
+                  </div>
+                  <div className="msg quote-card d4">
+                    <small>Your price range</small>
+                    <div className="qc-sub">Lifting, loading and haul-away included.</div>
+                  </div>
+                  <div className="msg me d5">Book it.</div>
+                  <div className="msg booked d6">
+                    <CalendarCheckIcon />
+                    <span>
+                      <b>Booked.</b> See you then!
+                    </span>
+                  </div>
+                </div>
+                <div className="compose">
+                  <span>Text message</span>
+                  <i>
+                    <SendIcon />
+                  </i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec" id="services" aria-labelledby="svc-h">
+        <div className="wrap">
+          <div className="sec-head">
+            <span className="eyebrow">Services</span>
+            <h2 id="svc-h">What needs doing?</h2>
+          </div>
+          <div className="segs">
+            {segments.map((seg) => (
+              <Link key={seg.href} className="seg" href={seg.href}>
+                <div className="seg-art" dangerouslySetInnerHTML={{ __html: seg.art }} />
+                <div className="seg-body">
+                  <h3>{seg.title}</h3>
+                  <p>{seg.copy}</p>
+                  <span className="go">
+                    See how it works <ArrowRightIcon />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+          <p className="also">
+            <b>Also:</b> furniture, appliances, hot tubs, garage &amp; estate cleanouts, construction
+            debris, light demolition, downed tree cleanup.
+          </p>
+          <nav className="links-row" aria-label="More ways to get started">
+            {moreLinks.map((link) => (
+              <Link key={link.href} href={link.href}>
+                {link.label} <ArrowRightIcon />
+              </Link>
+            ))}
+          </nav>
+        </div>
+      </section>
+
+      <section className="sec-tight" id="results" aria-labelledby="ba-h">
+        <div className="wrap ba-grid">
+          <div>
+            <span className="eyebrow">Real job</span>
+            <h2 id="ba-h" className="h2">
+              Carport cleanout.
+            </h2>
+            <p className="lede">Drag to compare.</p>
+          </div>
+          <div>
+            <BaSlider
+              before="/img/slider-carport-before-1600.webp"
+              after="/img/slider-carport-after-1600.webp"
+              beforeAlt="Before: carport piled with furniture, a cabinet, boxes, bags and household junk"
+              afterAlt="After: the carport cleared and swept down to bare concrete"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="sec-tight" id="reviews" aria-labelledby="rv-h">
+        <div className="wrap">
+          <div className="rev">
+            <div className="score">
+              <div className="row">
+                <div className="big">5.0</div>
+                <div>
+                  <div className="stars" aria-hidden="true">
+                    ★★★★★
+                  </div>
+                  <h2 id="rv-h" className="text-base font-semibold">
+                    84 Google reviews
+                  </h2>
+                </div>
+              </div>
+              <a
+                className="btn btn-ghost btn-sm"
+                href="https://www.google.com/search?q=Rain+City+Sanitation+Kirkland+reviews"
+                rel="noopener"
+              >
+                Read them on Google <ArrowRightIcon />
+              </a>
+            </div>
+            <div className="quotes">
+              {testimonials.map((review) => (
+                <figure key={review.name} className="quote">
+                  <span className="stars" aria-hidden="true">
+                    ★★★★★
+                  </span>
+                  <blockquote>“{review.quote}”</blockquote>
+                  <figcaption>{review.name}</figcaption>
+                </figure>
               ))}
             </div>
           </div>
-
-          <aside className="surface-card overflow-hidden border-white/10 bg-white/8 text-white shadow-lift">
-            <div className="relative h-72">
-              <Image
-                src="/gallery-truck.jpg"
-                alt="Rain City Sanitation truck and crew in action"
-                fill
-                className="object-cover"
-                sizes="(max-width: 1024px) 100vw, 45vw"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/30 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-8">
-                <p className="text-sm font-semibold uppercase tracking-[0.16em] text-white/65">
-                  Local Crew. Real Work.
-                </p>
-                <h2 className="mt-4 text-3xl font-extrabold">The easiest way to get pricing</h2>
-                <p className="mt-4 max-w-lg text-sm leading-7 text-white/82">
-                  Send a few photos, tell us where the items are, and we will reply with a clear price
-                  range and appointment options. No clunky booking flow. No call-center feel.
-                </p>
-              </div>
-            </div>
-            <div className="grid gap-0 border-t border-white/10 bg-brand-dark/90 sm:grid-cols-3">
-              <div className="p-5">
-                <p className="text-xs uppercase tracking-[0.14em] text-white/55">Response</p>
-                <p className="mt-2 text-lg font-bold">Fast local reply</p>
-              </div>
-              <div className="border-y border-white/10 p-5 sm:border-x sm:border-y-0">
-                <p className="text-xs uppercase tracking-[0.14em] text-white/55">Scheduling</p>
-                <p className="mt-2 text-lg font-bold">Same or next day</p>
-              </div>
-              <div className="p-5">
-                <p className="text-xs uppercase tracking-[0.14em] text-white/55">Pricing</p>
-                <p className="mt-2 text-lg font-bold">Simple and fair</p>
-              </div>
-            </div>
-          </aside>
         </div>
       </section>
 
-      <section className="border-y border-line bg-white py-5">
-        <div className="container-shell flex flex-wrap items-center justify-center gap-3 text-center sm:gap-6">
-          {["Local", "Fast Response", "Transparent Pricing", "Licensed & Insured"].map((item) => (
-            <span key={item} className="text-sm font-bold uppercase tracking-[0.14em] text-brand-dark">
-              {item}
-            </span>
-          ))}
-        </div>
-      </section>
-
-      <section className="section-space bg-white">
-        <div className="container-shell grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
-          <div>
-            <SectionHeading
-              eyebrow="Why Rain City"
-              title="Cleaner, faster, and easier than the big national experience"
-              copy="Customers choose us because the process is obvious. Local crews. Fast replies. Straightforward quotes. Real people who move quickly without making the job feel complicated."
-            />
-          </div>
-          <div className="grid gap-4 md:grid-cols-2">
-            {[
-              ["What you want", "Fast answers, a fair quote, and a crew that gets in and gets it done."],
-              ["How we help", "Text-photo quotes, same-day availability, and full-service lifting and loading."],
-              ["What customers notice", "Less friction, better communication, and simpler pricing than big corporate chains."],
-              ["What that means", "You get your space back without wasting time on a messy booking process."],
-            ].map(([title, copy]) => (
-              <article key={title} className="surface-card p-6">
-                <h3 className="text-xl font-bold text-ink">{title}</h3>
-                <p className="mt-3 text-sm leading-7 text-muted">{copy}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-space bg-white">
-        <div className="container-shell">
-          <SectionHeading
-            eyebrow="Before & After"
-            title="From cluttered to clear"
-            copy="Real field photos help show the kind of work we handle every week, from bulky pickups to cleared, usable finished spaces."
-          />
-          <div className="mt-10">
-            <BeforeAfterGallery />
-          </div>
-        </div>
-      </section>
-
-      <MoreServices className="section-space" />
-
-      <section className="section-space bg-white">
-        <div className="container-shell rounded-[2rem] border border-brand/15 bg-brand-soft/70 p-8 shadow-sm sm:p-10">
-          <div className="grid gap-8 lg:grid-cols-[1fr_20rem] lg:items-center">
-            <div>
-              <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-dark">Fast estimate</p>
-              <h2 className="mt-3 text-balance text-3xl font-extrabold text-ink sm:text-4xl">
-                Try our instant quote tool
-              </h2>
-              <p className="mt-4 max-w-2xl text-base leading-8 text-muted">
-                Add the items you need removed, answer a few quick questions, and get an estimated range in minutes. For the fastest confirmation, just text photos or call.
-              </p>
-            </div>
-            <div className="lg:justify-self-end">
-              <Link className="cta-primary" href="/instant-quote">
-                Start my estimate
+      <section className="sec-tight" id="areas" aria-labelledby="ar-h">
+        <div className="wrap area-grid">
+          <div className="sec-head" style={{ margin: 0 }}>
+            <span className="eyebrow">Service area</span>
+            <h2 id="ar-h">Greater Seattle &amp; the Eastside.</h2>
+            <p className="mt-3 text-muted">
+              <Link className="prose-link" href="/areas-we-serve">
+                See every area we serve
               </Link>
-            </div>
+            </p>
           </div>
+          <ul className="chips" aria-label="Cities we serve">
+            {cities.map((city) =>
+              city === homeBase ? (
+                <li key={city} className="home">
+                  {city}
+                  <small>Home base</small>
+                </li>
+              ) : (
+                <li key={city}>{city}</li>
+              ),
+            )}
+          </ul>
         </div>
       </section>
 
-      <section className="section-space">
-        <div className="container-shell">
-          <SectionHeading
-            eyebrow="Junk Removal Tips"
-            title="Helpful articles without the fluff"
-            copy="Simple, local advice on pricing, preparation, and faster pickups for Seattle and Eastside customers."
-          />
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+      <section className="sec-tight" aria-labelledby="tips-h">
+        <div className="wrap">
+          <div className="sec-head">
+            <span className="eyebrow">Junk tips</span>
+            <h2 id="tips-h">Plan your pickup.</h2>
+          </div>
+          <div className="quotes md:grid-cols-2">
             {resourceLinks.map((resource) => (
-              <Link
-                key={resource.href}
-                href={resource.href}
-                className="surface-card block p-6 transition hover:-translate-y-0.5 hover:border-brand/20 hover:shadow-lift"
-              >
-                <h3 className="text-xl font-bold text-ink">{resource.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-muted">{resource.copy}</p>
-                <p className="mt-5 text-sm font-bold text-brand-dark">Explore page</p>
+              <Link key={resource.href} href={resource.href} className="quote no-underline hover:border-accent/50">
+                <h3 className="text-lg font-semibold text-ink">{resource.title}</h3>
+                <p className="text-sm leading-7 text-muted">{resource.copy}</p>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section-space bg-white">
-        <div className="container-shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <div>
-            <SectionHeading
-              eyebrow="Areas Served"
-              title={`Built for ${company.serviceArea}`}
-              copy="We regularly serve Seattle, Bellevue, Kirkland, Renton, Kent, Lynnwood, Redmond, Shoreline, Issaquah, Bothell, Sammamish, Woodinville, Kenmore, Mercer Island, Newcastle, and nearby communities. Local coverage helps us quote faster and schedule smarter."
+      <section className="sec-tight">
+        <div className="wrap">
+          <div className="cta-band">
+            <Image
+              src="/img/rcs-truck-wood-1600.webp"
+              alt=""
+              fill
+              sizes="(min-width: 1200px) 1140px, 100vw"
+              style={{ objectPosition: "50% 45%" }}
             />
-            <div className="mt-7">
-              <Link href="/areas-we-serve" className="cta-secondary">
-                Explore Service Areas
-              </Link>
+            <h2>Got junk? Text a photo.</h2>
+            <p>Pickups start at $60.</p>
+            <div className="ctas">
+              <a className="btn btn-sky btn-lg" href={company.textHref}>
+                <CameraIcon />
+                Text a photo
+              </a>
+              <a className="btn btn-ghost btn-lg" href={company.phoneHref}>
+                <PhoneIcon />
+                Call {company.phoneDisplay}
+              </a>
             </div>
           </div>
-          <AreaChips />
         </div>
       </section>
-
-      <section className="section-space">
-        <div className="container-shell">
-          <SectionHeading
-            eyebrow="Reviews"
-            title={source === "google" ? "Live Google reviews from Rain City clients" : "Real customer feedback from Rain City clients"}
-            copy={
-              source === "google"
-                ? "Recent review feedback from your Google business listing, presented in a cleaner trust-focused layout."
-                : "A few real customer experiences that reflect the kind of speed, communication, and pricing people expect from Rain City."
-            }
-          />
-          <div className="mt-10">
-            <TestimonialCards
-              reviews={reviews}
-              averageRating={averageRating}
-              totalRatings={totalRatings}
-              source={source}
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="section-space bg-white">
-        <div className="container-shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <div>
-            <SectionHeading
-              eyebrow="Trusted By"
-              title="Companies we've worked with"
-              copy="Recognizable commercial and retail relationships help show that the crew is trusted for both straightforward pickups and ongoing haul-away support."
-            />
-            <div className="mt-7">
-              <Link href="/business-services" className="cta-secondary">
-                Explore Business Services
-              </Link>
-            </div>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            {companyProof.map((companyName, index) => (
-              <div
-                key={`${companyName}-${index}`}
-                className="flex min-h-24 items-center justify-center rounded-[1.5rem] border border-line bg-surfaceStrong px-5 py-6 text-center text-sm font-bold uppercase tracking-[0.14em] text-muted"
-              >
-                {companyName}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
     </>
   );
 }

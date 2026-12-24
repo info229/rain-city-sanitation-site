@@ -1,20 +1,25 @@
 :root {
-  /* Update these brand values if Rain City Sanitation provides exact hex colors later. */
-  --color-brand: 24 174 233;
-  --color-brand-dark: 10 27 50;
-  --color-brand-soft: 232 246 255;
-  --color-accent: 82 201 255;
-  --color-canvas: 244 248 251;
-  --color-surface: 255 255 255;
-  --color-surface-strong: 236 243 248;
-  --color-ink: 16 24 32;
-  --color-muted: 88 101 114;
-  --color-line: 213 225 234;
+  /*
+   * Night theme (approved redesign). RGB triplets so Tailwind opacity modifiers work.
+   * Brand: navy #0A1B32 -> #07121F, sky #18AEE9, accent #52C9FF, soft #E8F6FF, line #D5E1EA.
+   * Text-only overrides (brand-dark/brand-soft as text) live in tailwind.config.ts.
+   */
+  --color-brand: 24 174 233; /* sky #18AEE9 */
+  --color-brand-dark: 10 27 50; /* navy #0A1B32 (backgrounds) */
+  --color-brand-soft: 16 46 74; /* sky tint on navy (backgrounds) */
+  --color-accent: 82 201 255; /* #52C9FF */
+  --color-canvas: 7 18 31; /* #07121F page background */
+  --color-surface: 13 31 54; /* card panels */
+  --color-surface-strong: 18 40 66; /* inset chips / rows */
+  --color-surface-alt: 10 27 50; /* alternating sections (was white) */
+  --color-ink: 243 249 253; /* primary text */
+  --color-muted: 169 190 211; /* secondary text */
+  --color-line: 38 55 76; /* #D5E1EA at ~14% on navy */
 
-  --radius-lg: 1rem;
-  --radius-xl: 1.5rem;
-  --radius-2xl: 2rem;
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 0.875rem;
 
-  --shadow-card: 0 16px 40px rgba(13, 24, 33, 0.08);
-  --shadow-lift: 0 22px 60px rgba(8, 21, 29, 0.16);
+  --shadow-card: 0 30px 60px -36px rgba(0, 0, 0, 0.8);
+  --shadow-lift: 0 30px 60px -24px rgba(0, 0, 0, 0.85);
 }

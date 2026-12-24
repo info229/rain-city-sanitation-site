@@ -2,33 +2,19 @@ import Image from "next/image";
 import Link from "next/link";
 
 type LogoProps = {
+  /** Show the small location line under the name. */
+  withTagline?: boolean;
+  /** Kept for backwards compatibility; the Night theme is always dark. */
   dark?: boolean;
 };
 
-export function Logo({ dark = false }: LogoProps) {
+export function Logo({ withTagline = true }: LogoProps) {
   return (
-    <Link href="/" className="inline-flex items-center gap-3" aria-label="Rain City Sanitation home">
-      <span className="relative flex h-14 w-16 items-center justify-center overflow-hidden">
-        <Image
-          src="/brand-logo.png"
-          alt="Rain City Sanitation logo"
-          width={64}
-          height={56}
-          className="h-full w-full object-contain"
-          priority
-        />
-      </span>
-      <span className="flex flex-col">
-        <span
-          className={`text-sm font-extrabold uppercase tracking-[0.18em] ${
-            dark ? "text-white/72" : "text-brand-dark"
-          }`}
-        >
-          Rain City
-        </span>
-        <span className={`text-base font-semibold ${dark ? "text-white" : "text-ink"}`}>
-          Sanitation
-        </span>
+    <Link href="/" className="brand" aria-label="Rain City Sanitation home">
+      <Image src="/img/logo-128.webp" alt="" width={40} height={30} priority />
+      <span>
+        Rain City Sanitation
+        {withTagline ? <small>Kirkland · Eastside · Seattle</small> : null}
       </span>
     </Link>
   );

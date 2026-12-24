@@ -262,7 +262,7 @@ export const industryPages: IndustryPage[] = [
       "Exterior refresh and market-ready work is usually scoped by photos and actual condition first",
       "Bigger move-out jobs are generally quoted by load size and actual conditions",
     ],
-    priorClients: ["Windamere"],
+    priorClients: [],
     process: [
       "Send photos and property details",
       "Get a quote range and service window",

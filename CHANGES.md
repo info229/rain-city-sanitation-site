@@ -55,7 +55,7 @@ Based on the live site commit `f3c67f0` (main) and the drafts in `RCS-SEO-Drafts
 ## Left out (draft lines with unresolved brackets or unconfirmed facts)
 1. Draft 02 reviews note: "by [N] customers" and the "[Read our Google reviews]" link. Shown as "Rated 5.0 on Google." with no count and no link.
 2. Draft 02 schema `sameAs`: "[Google Business Profile URL]" and "[Facebook page URL]". Only Instagram is listed.
-3. Draft 02 logo strip: "Windamere" was left as is. The draft suggests "Windermere" but asks to confirm the spelling and permission first.
+3. Draft 02 logo strip: the real-estate brokerage name was removed from the client list (Night redesign). The trust line is now "Trusted by local real estate agents".
 4. Draft 03 FAQ "Will the city's yard-waste cart take storm debris?" was left out. It still says to verify the Seattle Public Utilities and Republic/Waste Management extra-bundle rules.
 5. Draft 03 "Rated 5.0 on Google by [N] local customers. [Link to reviews]" is shown as "Rated 5.0 on Google".
 6. Draft 03 photo slots (brush pile IMG_3153, branch trailer, cut logs) were not used. These photos are not in `/public` and still need the owner to confirm they're from his own jobs.

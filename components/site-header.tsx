@@ -1,12 +1,26 @@
 import { Logo } from "@/components/logo";
 import { SiteNav } from "@/components/site-nav";
+import { CameraIcon, PhoneIcon } from "@/components/icons";
+import { company } from "@/lib/data";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 border-b border-line/70 bg-white/88 text-ink backdrop-blur">
-      <div className="container-shell flex min-h-20 items-center justify-between gap-6">
+    <header className="hdr">
+      <div className="wrap">
         <Logo />
-        <SiteNav />
+        <SiteNav>
+          <a className="btn btn-ghost btn-sm call" href={company.phoneHref}>
+            <PhoneIcon />
+            {company.phoneDisplay}
+          </a>
+          <a className="btn btn-ghost btn-sm call-ico" href={company.phoneHref} aria-label={`Call ${company.phoneDisplay}`}>
+            <PhoneIcon />
+          </a>
+          <a className="btn btn-sky btn-sm hdr-text" href={company.textHref}>
+            <CameraIcon />
+            Text a photo
+          </a>
+        </SiteNav>
       </div>
     </header>
   );

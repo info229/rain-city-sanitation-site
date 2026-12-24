@@ -224,7 +224,7 @@ export function InstantEstimator() {
                         <button
                           type="button"
                           onClick={() => increment(item.id)}
-                          className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-xl font-bold text-white"
+                          className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-xl font-bold text-navy"
                           aria-label={`Increase ${item.label}`}
                         >
                           +
@@ -392,7 +392,7 @@ export function InstantEstimator() {
 
             <div className="mt-6 flex flex-wrap gap-3">
               <a
-                className="cta-secondary border-white/20 bg-white/5 text-white hover:bg-white hover:text-brand-dark"
+                className="cta-secondary"
                 href={company.textHref}
               >
                 Text a Photo
@@ -481,7 +481,7 @@ export function InstantEstimator() {
               <button
                 type="submit"
                 disabled={submitState === "submitting" || !canSubmitApproval}
-                className="mt-5 inline-flex min-h-[3.25rem] items-center justify-center rounded-full bg-white px-6 text-sm font-bold text-brand-dark transition hover:bg-brand-soft disabled:cursor-not-allowed disabled:opacity-60"
+                className="mt-5 inline-flex min-h-[3.25rem] items-center justify-center rounded-full bg-brand px-6 text-sm font-bold text-navy transition hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {submitState === "submitting" ? "Sending request..." : "Confirm this estimate"}
               </button>

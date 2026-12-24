@@ -22,7 +22,7 @@ export const navLinks = [
 ];
 
 export const serviceLinks = [
-  { href: "/", label: "Junk Removal" },
+  { href: "/junk-removal", label: "Junk Removal" },
   { href: "/storm-debris-yard-waste-removal", label: "Storm & Yard Waste" },
   { href: "/roof-moss-removal", label: "Roof Moss Removal" },
   { href: "/pressure-washing", label: "Pressure Washing" },
@@ -123,7 +123,6 @@ export const companyProof = [
   "Floor & Decor",
   "West Coast Self-Storage",
   "Claddagh",
-  "Windamere",
 ];
 
 export const testimonials = [

@@ -6,9 +6,11 @@ import { siteUrl } from "@/lib/seo";
 // content changes so search engines get an accurate lastmod instead of the build time.
 const ORIGINAL_LAUNCH = "2026-05-14";
 const SEO_FOUNDATION = "2026-12-23";
+const NIGHT_REDESIGN = "2026-12-23";
 
 const pages: { path: string; lastModified: string }[] = [
   { path: "/", lastModified: SEO_FOUNDATION },
+  { path: "/junk-removal", lastModified: NIGHT_REDESIGN },
   { path: "/storm-debris-yard-waste-removal", lastModified: SEO_FOUNDATION },
   { path: "/roof-moss-removal", lastModified: SEO_FOUNDATION },
   { path: "/pressure-washing", lastModified: SEO_FOUNDATION },

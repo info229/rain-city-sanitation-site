@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
 import "./globals.css";
+import "./night.css";
 import { MobileCtaBar } from "@/components/mobile-cta-bar";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -9,8 +10,9 @@ import { company } from "@/lib/data";
 import { localBusinessSchema } from "@/lib/schema";
 import { defaultOgImage, siteUrl } from "@/lib/seo";
 
-const manrope = Manrope({
+const inter = Inter({
   subsets: ["latin"],
+  display: "swap",
   variable: "--font-sans",
 });
 
@@ -37,6 +39,11 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#07121F",
+  colorScheme: "dark",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -44,9 +51,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${manrope.variable} pb-24 sm:pb-0`}>
+      <body className={`${inter.variable} t-night has-mbar`}>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
         <SiteHeader />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <SiteFooter />
         <MobileCtaBar />
         <JsonLd data={localBusinessSchema} />

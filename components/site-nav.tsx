@@ -3,12 +3,20 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { MenuIcon } from "@/components/icons";
 import { navLinks, serviceLinks } from "@/lib/data";
 
-// Top-level links shown next to the Services group (Business Services lives inside the group).
-const primaryLinks = navLinks.filter((link) => link.href !== "/business-services");
+// Short labels for the desktop bar; the mobile menu and footer list everything.
+const primaryLinks = [
+  { href: "/instant-quote", label: "Instant quote" },
+  { href: "/what-we-take", label: "What we take" },
+  { href: "/areas-we-serve", label: "Areas" },
+  { href: "/blog", label: "Blog" },
+];
 
-export function SiteNav() {
+const moreLinks = navLinks.filter((link) => link.href !== "/business-services");
+
+export function SiteNav({ children }: { children?: React.ReactNode }) {
   const pathname = usePathname();
   const servicesRef = useRef<HTMLDetailsElement>(null);
   const mobileRef = useRef<HTMLDetailsElement>(null);
@@ -19,78 +27,65 @@ export function SiteNav() {
     mobileRef.current?.removeAttribute("open");
   }, [pathname]);
 
+  const current = (href: string) => (pathname === href ? "page" : undefined);
+
   return (
     <>
-      <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">
-        <Link href="/" className="text-sm font-semibold text-muted hover:text-brand-dark">
-          Home
-        </Link>
-        <details ref={servicesRef} className="group relative">
-          <summary className="flex cursor-pointer list-none items-center gap-1 text-sm font-semibold text-muted hover:text-brand-dark [&::-webkit-details-marker]:hidden">
+      <nav className="nav" aria-label="Main navigation">
+        <details ref={servicesRef} className="nav-group">
+          <summary>
             Services
-            <span aria-hidden="true" className="text-xs transition group-open:rotate-180">
+            <span aria-hidden="true" className="caret">
               &#9662;
             </span>
           </summary>
-          <ul className="absolute left-1/2 top-full z-50 mt-3 w-60 -translate-x-1/2 space-y-1 rounded-2xl border border-line bg-white p-2 shadow-lift">
+          <ul className="nav-drop">
             {serviceLinks.map((link) => (
               <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="block rounded-xl px-4 py-2.5 text-sm font-semibold text-ink hover:bg-brand-soft hover:text-brand-dark"
-                >
+                <Link href={link.href} aria-current={current(link.href)}>
                   {link.label}
                 </Link>
               </li>
             ))}
           </ul>
         </details>
-        {primaryLinks
-          .filter((link) => link.href !== "/")
-          .map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm font-semibold text-muted hover:text-brand-dark"
-            >
-              {link.label}
-            </Link>
-          ))}
+        {primaryLinks.map((link) => (
+          <Link key={link.href} href={link.href} aria-current={current(link.href)}>
+            {link.label}
+          </Link>
+        ))}
       </nav>
 
-      <details ref={mobileRef} className="relative lg:hidden">
-        <summary className="cursor-pointer list-none rounded-full border border-line bg-white px-4 py-2 text-sm font-bold text-brand-dark shadow-sm [&::-webkit-details-marker]:hidden">
-          Menu
-        </summary>
-        <div className="absolute right-0 top-full z-50 mt-3 w-72 rounded-2xl border border-line bg-white p-4 shadow-lift">
-          <p className="px-2 text-xs font-bold uppercase tracking-[0.16em] text-muted">Services</p>
-          <ul className="mt-2 space-y-1">
-            {serviceLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="block rounded-xl px-2 py-2 text-sm font-semibold text-ink hover:bg-brand-soft"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 px-2 text-xs font-bold uppercase tracking-[0.16em] text-muted">More</p>
-          <ul className="mt-2 space-y-1">
-            {primaryLinks.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="block rounded-xl px-2 py-2 text-sm font-semibold text-ink hover:bg-brand-soft"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </details>
+      <div className="hdr-cta">
+        {children}
+        <details ref={mobileRef} className="mnav">
+          <summary className="btn btn-ghost btn-sm" aria-label="Menu">
+            <MenuIcon />
+          </summary>
+          <div className="mnav-panel">
+            <p className="mnav-h">Services</p>
+            <ul>
+              {serviceLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} aria-current={current(link.href)}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mnav-h">More</p>
+            <ul>
+              {moreLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} aria-current={current(link.href)}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      </div>
     </>
   );
 }

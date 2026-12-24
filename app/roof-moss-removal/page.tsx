@@ -4,6 +4,7 @@ import { CtaGroup } from "@/components/cta-group";
 import { FaqAccordion } from "@/components/faq-accordion";
 import { JsonLd } from "@/components/json-ld";
 import { PageHero } from "@/components/page-hero";
+import { ScrollScene } from "@/components/scenes/scroll-scene";
 import { SectionHeading } from "@/components/section-heading";
 import { company } from "@/lib/data";
 import { faqSchema, serviceSchema } from "@/lib/schema";
@@ -58,6 +59,8 @@ export default function RoofMossRemovalPage() {
         })}
       />
       <JsonLd data={faqSchema(faqs)} />
+
+      <ScrollScene name="roof" />
 
       <PageHero
         eyebrow="Roof Moss Removal"

@@ -25,7 +25,7 @@ select {
 }
 
 .container-shell {
-  @apply mx-auto w-full max-w-content px-4 sm:px-6 lg:px-8;
+  @apply mx-auto w-full max-w-content px-5 sm:px-6 lg:px-8;
 }
 
 .section-space {
@@ -33,38 +33,30 @@ select {
 }
 
 .surface-card {
-  @apply rounded-2xl border border-line/80 bg-surface shadow-card;
-}
-
-.eyebrow {
-  @apply mb-3 inline-flex items-center rounded-full border border-brand/20 bg-brand-soft px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-brand-dark;
+  @apply rounded-xl border border-line bg-surface shadow-card;
 }
 
 .section-title {
-  @apply text-balance text-3xl font-extrabold tracking-tight text-ink sm:text-4xl lg:text-5xl;
+  @apply text-balance text-3xl font-bold tracking-tight text-ink sm:text-4xl lg:text-5xl;
+  letter-spacing: -0.035em;
 }
 
 .section-copy {
   @apply max-w-2xl text-base leading-7 text-muted sm:text-lg;
 }
 
+/* Primary: sky button with navy text (contrast). Secondary: ghost outline on navy. */
 .cta-primary {
-  @apply inline-flex items-center justify-center rounded-full bg-brand px-5 py-3 text-sm font-bold text-white shadow-card hover:-translate-y-0.5 hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-[9px] bg-brand px-5 text-[15.5px] font-semibold text-navy hover:bg-brand-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
+  box-shadow: 0 8px 24px -10px rgba(24, 174, 233, 0.75);
 }
 
 .cta-secondary {
-  @apply inline-flex items-center justify-center rounded-full border border-line bg-white px-5 py-3 text-sm font-bold text-ink hover:-translate-y-0.5 hover:border-brand/50 hover:text-brand-dark focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2;
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-[9px] border border-ink/25 bg-transparent px-5 text-[15.5px] font-semibold text-ink hover:border-brand-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
 }
 
 .grid-label {
   @apply text-sm font-semibold uppercase tracking-[0.14em] text-muted;
-}
-
-.hero-grid {
-  background:
-    radial-gradient(circle at top left, rgba(82, 201, 255, 0.2), transparent 28%),
-    radial-gradient(circle at right center, rgba(24, 174, 233, 0.18), transparent 26%),
-    linear-gradient(180deg, rgba(236, 246, 252, 0.98), rgba(244, 248, 251, 0.98));
 }
 
 .placeholder-panel {
@@ -78,7 +70,14 @@ select {
 }
 
 input[type="file"]::file-selector-button {
-  @apply mr-4 rounded-full border-0 bg-brand px-4 py-2 text-sm font-semibold text-white;
+  @apply mr-4 rounded-full border-0 bg-brand px-4 py-2 text-sm font-semibold text-navy;
+}
+
+/* Form fields read as dark panels in the Night theme. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+textarea,
+select {
+  color-scheme: dark;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -93,4 +92,12 @@ input[type="file"]::file-selector-button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/*
+ * Night theme: plain `bg-white` sections become the alternate navy band. Translucent
+ * `bg-white/NN` tints are left alone (they are overlays on dark panels).
+ */
+.bg-white {
+  background-color: rgb(var(--color-surface-alt));
 }
